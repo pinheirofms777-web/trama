@@ -309,7 +309,7 @@ html.eed #dc{display:none!important}
 <input type="file" id="f-imp" accept="application/json,.json" hidden>
 <script>
 'use strict';
-const VER='v23';
+const VER='v24';
 const EQ=new URLSearchParams(location.search).get('embed'),EED=EQ==='edit',EMB=EQ!==null&&!EED;
 const FONT="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
 const FALL={sans:"-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif",serif:"Georgia,'Times New Roman',serif",mono:"Menlo,Consolas,'Courier New',monospace",hand:"'Marker Felt','Comic Sans MS',cursive"};
@@ -483,6 +483,8 @@ function nodeSize(n,d,m){
   const img=n.im&&m.imgs&&m.imgs[n.im];let iw=0,ih=0;if(img){iw=n.iz>0?clamp(Math.round(n.iz),24,900):Math.min(img.w,d===0?(bare?360:220):170);ih=Math.max(1,Math.round(iw*img.h/img.w))}
   const px=bare?4:d===0?18:d===1?14:9,py=bare?4:d===0?12:d===1?9:5,tH=Math.round(lines.length*lh*10)/10;
   const w=Math.max(px*2+leftW+Math.max(tww,subW)+rightW,iw+px*2),h=py*2+(ih?ih+(bare?0:6):0)+tH+subH;
+  if(n.hc){const hz=Math.round(26*fs),hs=Math.round(11*fs),hl=Math.round(hz*1.2),sf="'JetBrains Mono',ui-monospace,Menlo,monospace",tw1=tw(n.t||'',hz,false,SERIF),sw1=tw(n.hc,hs,false,sf),sh1=Math.round(hs*1.5),D=Math.ceil(Math.max(112*fs,Math.max(tw1,sw1)+44));
+    return {bare:false,ff:SERIF,sff:sf,w:D,h:D,lines:[n.t||''],segs:null,sz:hz,bold:false,lh:hl,subTxt:n.hc,ssz:hs,isz,icons:[],hasTk:false,px:10,py:Math.round((D-hl-sh1)/2),iw:0,ih:0,leftW:0,rightW:0,tH:hl,subH:sh1,img:null,x:0,y:0,side:1,ext:0}}
   return {bare,ff,w:Math.ceil(w),h:Math.ceil(h),lines,segs,sz,bold,lh,subTxt,ssz,isz,icons,hasTk,px,py,iw,ih,leftW,rightW,tH,subH,img,x:0,y:0,side:1,ext:0};
 }
 const vis=n=>n.cl?[]:(n.c||[]);
@@ -631,7 +633,7 @@ function buildScene(m,o){
     const iy=textTop+(g.tH+g.subH)/2-g.isz/2;let ix=g.x+g.px;
     if(g.hasTk){const p=n.tk.p||0;I.push({k:'ic',x:ix,y:iy,sz:g.isz,nm:'tk',c:st.text,p});if(o.ui)hits.push({k:'hit',x:ix-3,y:iy-3,w:g.isz+6,h:g.isz+6,tc:id});ix+=g.isz+4}
     g.icons.forEach(nm=>{I.push({k:'ic',x:ix,y:iy,sz:g.isz,nm,c:st.text});ix+=g.isz+4});
-    if(n.tk){const od=n.tk.due&&(n.tk.p||0)<100&&n.tk.due<todayKey();I.push({k:'t',x:g.x+g.px+g.leftW+(centered?cw/2:0),y:textTop+g.tH+1,ls:[g.subTxt],sz:g.ssz,c:od?'#e5483d':mix(st.text,fill0(st,th),.3),lh:g.ssz*1.2,an:centered?'m':null,ff:g.ff})}
+    if(n.tk||n.hc){const od=n.tk&&n.tk.due&&(n.tk.p||0)<100&&n.tk.due<todayKey();I.push({k:'t',x:g.x+g.px+g.leftW+(centered?cw/2:0),y:textTop+g.tH+(n.hc?3:1),ls:[g.subTxt],sz:g.ssz,c:od?'#e5483d':mix(st.text,fill0(st,th),n.hc?.45:.3),lh:g.ssz*1.2,an:centered?'m':null,ff:g.sff||g.ff})}
     {let nx=g.x+g.w-g.px-g.isz;if(n.n){I.push({k:'ic',x:nx,y:iy,sz:g.isz,nm:'nt',c:st.text});if(o.ui)hits.push({k:'hit',x:nx-4,y:iy-4,w:g.isz+8,h:g.isz+8,nb:id});nx-=g.isz+4}
      if(bvOk(n.bv)){I.push({k:'ic',x:nx,y:iy,sz:g.isz,nm:'bv',c:st.text});if(o.ui)hits.push({k:'hit',x:nx-4,y:iy-4,w:g.isz+8,h:g.isz+8,bv:id});nx-=g.isz+4}
      if(n.lk){I.push({k:'ic',x:nx,y:iy,sz:g.isz,nm:'lk',c:st.text});if(o.ui)hits.push({k:'hit',x:nx-4,y:iy-4,w:g.isz+8,h:g.isz+8,lk:id});nx-=g.isz+4}
@@ -648,7 +650,7 @@ function buildScene(m,o){
   if(o.ui){
     if(q)Gm.forEach(g=>{if((g.n.t||'').toLowerCase().includes(q))I.push({k:'ring',x:g.x-3,y:g.y-3,w:g.w+6,h:g.h+6,r:shapeR('r',g)+3,c:'#f2a03d',sw:3,ui:1})});
     S.ms.forEach(i=>{const mg=Gm.get(i);if(mg)I.push({k:'ring',x:mg.x-4,y:mg.y-4,w:mg.w+8,h:mg.h+8,r:shapeR('r',mg)+4,c:'#4c8dff',sw:2.5,dash:'6 3',ui:1})});
-    const sg=S.sel&&Gm.get(S.sel);if(sg)I.push({k:'ring',x:sg.x-4,y:sg.y-4,w:sg.w+8,h:sg.h+8,r:shapeR('r',sg)+4,c:'#4c8dff',sw:2.5,ui:1});
+    const sg=S.sel&&Gm.get(S.sel);if(sg)I.push({k:'ring',x:sg.x-4,y:sg.y-4,w:sg.w+8,h:sg.h+8,r:(sg.n.hc?sg.h/2:shapeR('r',sg))+4,c:'#4c8dff',sw:2.5,ui:1});
     const rg=S.relFrom&&Gm.get(S.relFrom);if(rg)I.push({k:'ring',x:rg.x-4,y:rg.y-4,w:rg.w+8,h:rg.h+8,r:shapeR('r',rg)+4,c:'#f2a03d',sw:2.5,dash:'5 4',ui:1})}
   /* limites */
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;Gm.forEach(g=>{x0=Math.min(x0,g.x);y0=Math.min(y0,g.y);x1=Math.max(x1,g.x+g.w);y1=Math.max(y1,g.y+g.h)});
@@ -1327,11 +1329,11 @@ function hmPut(key,patch){const r=hmRecEnsure(),o=Object.assign({},r.v.hp[key]||
 function hmId(k,used){let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))>>>0;let id='h'+h.toString(36);while(used.has(id))id+='x';used.add(id);return id}
 function hmBuild(){const all=fdAll(),hp=hmPrefs(),used=new Set();HMK={};
   const mk=(key,t,col,ex)=>{const id=hmId(key,used),p=hp[key]||{},c=p.col||col,n=Object.assign({id,t,c:[],lc:c,sh:'u'},ex||{});HMK[id]=key;if(p.ox!=null){n.ox=p.ox;n.oy=p.oy||0}if(p.cl)n.cl=1;n._c=c;return n};
-  const mapN=(m,c)=>mk('m:'+m.id,m.name||'Sem título',c,{mp:m.id});
+  const mapN=(m,c)=>mk('m:'+m.id,m.name||'Sem título',c);
   const sub=(p,inh)=>{const n=mk('s:'+p,fdLeaf(p),inh||fdCol(p));n.c=fdKids(p,all).map(k=>sub(k,n._c)).concat(fdMaps(p,false).map(m=>mapN(m,n._c)));if(!n.c.length)delete n.cl;return n};
   const kids=fdKids('',all).map(k=>sub(k,null)),solt=fdMaps('',false);
   if(solt.length){const g=mk('g:soltos','Soltos','#8d9096');g.c=solt.map(m=>mapN(m,g._c));kids.push(g)}
-  return {id:'__hm',name:'Trama',lay:'bi',th:'escuro',cn:'curve',tp:1,wl:[12,5,2.5],cb:1,lw:2,fs:1,root:{id:'hm0',t:'Trama',c:kids},rel:[],imgs:{}}}
+  return {id:'__hm',name:'Trama',lay:'bi',th:'escuro',cn:'curve',tp:1,wl:[12,5,2.5],cb:1,lw:2,fs:1,root:{id:'hm0',t:'Trama',sh:'p',hc:nMap(listMaps().length),c:kids},rel:[],imgs:{}}}
 function hmSync(){if(!M||M.id!=='__hm')return;const r=hmRecEnsure(),hp=r.v.hp;let ch=false;
   const w=n=>{const k=HMK[n.id];if(k){const o=Object.assign({},hp[k]||{}),set=(a,v)=>{if(v==null){if(a in o){delete o[a];ch=true}}else if(o[a]!==v){o[a]=v;ch=true}};
       set('ox',n.ox);set('oy',n.ox!=null?n.oy||0:null);set('cl',n.cl?1:null);if(Object.keys(o).length)hp[k]=o;else delete hp[k]}(n.c||[]).forEach(w)};
