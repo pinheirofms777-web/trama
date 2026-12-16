@@ -309,7 +309,7 @@ html.eed #dc{display:none!important}
 <input type="file" id="f-imp" accept="application/json,.json" hidden>
 <script>
 'use strict';
-const VER='v22';
+const VER='v23';
 const EQ=new URLSearchParams(location.search).get('embed'),EED=EQ==='edit',EMB=EQ!==null&&!EED;
 const FONT="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
 const FALL={sans:"-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif",serif:"Georgia,'Times New Roman',serif",mono:"Menlo,Consolas,'Courier New',monospace",hand:"'Marker Felt','Comic Sans MS',cursive"};
@@ -1601,7 +1601,7 @@ async function GH(method,path,body,extra){const h={'Authorization':'Bearer '+CFG
 const errTxt=r=>r.status===401?'Token recusado ou expirado':r.status===403?'Sem permissão ou limite atingido':r.status===404?'Repositório não encontrado':r.status===409||r.status===422?'Conflito de versão':'Erro '+r.status;
 function setSyn(state,msg){SYN.state=state;SYN.msg=msg||'';if(S.view==='list')renderList();if(S.sheetKind==='settings')renderSettings()}
 async function remoteGet(){const path=`/repos/${CFG.repo}/contents/${SYN.file}`,x=SYN.etag?{'If-None-Match':SYN.etag}:{};
-  const r=await GH('GET',path,null,x);if(r.status===304)return{same:true};if(r.status===404){SYN.sha=null;SYN.etag=null;return{data:{v:1,rec:{}},none:true}}if(!r.ok)throw new Error(errTxt(r));
+  const r=await GH('GET',path,null,{...x,'Accept':'application/vnd.github.object+json'});if(r.status===304)return{same:true};if(r.status===404){SYN.sha=null;SYN.etag=null;return{data:{v:1,rec:{}},none:true}}if(!r.ok)throw new Error(errTxt(r));
   SYN.etag=r.headers.get('ETag');const j=await r.json();SYN.sha=j.sha;let txt;
   if(j.content&&j.encoding==='base64')txt=b64d(j.content);else{const r2=await GH('GET',path,null,{'Accept':'application/vnd.github.raw+json'});if(!r2.ok)throw new Error(errTxt(r2));txt=await r2.text()}
   let data;try{data=JSON.parse(txt)}catch(e){throw new Error('Arquivo remoto ilegível')}if(!data||!data.rec)data={v:1,rec:{}};return{data}}
