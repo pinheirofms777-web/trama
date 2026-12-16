@@ -117,6 +117,29 @@ body:not([data-lw=phone]) .mdr{margin-left:0}
 .col .fn{padding-bottom:20px}.col .fnt{font-size:24px}
 .fn.sel .kn{box-shadow:0 0 0 5px var(--bg),0 0 0 7px var(--c),0 0 22px var(--c)}.fn.sel .fnt{color:#fff}
 #side .fn.sel .fsr span:first-child{color:#e2e4e8}
+/* v21: mapa de assuntos */
+#vbar{display:flex;align-items:center;gap:10px;padding:0 20px 6px}#vbar[hidden]{display:none}
+#crumb{flex:1;min-width:0;font-size:11px;color:#85878d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#crumb button{font-size:11px;color:#85878d;padding:6px 0}#crumb b{font-weight:400;color:#e2e4e8}#crumb i{font-style:normal;color:#4a4b52;margin:0 5px}
+.seg{display:flex;background:#1d1e21;border:1px solid #2b2c30;border-radius:10px;padding:2px;flex:none}
+.seg button{padding:6px 13px;border-radius:8px;font-size:11px;color:#a4a6ac}.seg button.on{background:#ececec;color:#111;font-weight:700}
+body.wide #vbar{margin-left:300px;padding-left:40px;padding-right:32px}
+.mv{position:relative;margin-top:6px}
+.mvl{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.mv>[data-k]{position:absolute;left:0;top:0;text-align:left;line-height:1.25;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+.mv>[data-k] small{display:block;font-size:9px;margin-top:1px}
+.mv>.mvc{overflow-wrap:normal;-webkit-hyphens:manual;hyphens:manual}
+.mvc{padding:9px 13px;border-radius:12px;background:#ececec;color:#111;font-size:13px;font-weight:700}
+.mvs{padding:5px 10px;border-radius:9px;background:var(--c);color:#0f1012;font-size:12px;font-weight:700}
+.mvs small{font-weight:500;opacity:.75}
+.mvs.l2{font-size:10.5px;padding:4px 9px;border-radius:8px}
+.mvm{padding:4px 9px;border-radius:8px;border:1px solid var(--c);background:#151618;color:#e2e4e8;font-size:11px}
+.mvm small{color:#8d8f95}.mvm svg{margin-right:5px;vertical-align:-1px}
+.mvadd{padding:5px 10px;border-radius:9px;border:1px dashed #44464c;color:#85878d;font-size:11px;font-weight:500;white-space:nowrap}
+.mvx{font-size:10px;color:#85878d;padding:3px 4px;white-space:nowrap}
+.mvleg{display:flex;gap:6px 14px;font-size:10px;color:#a4a6ac;align-items:center;margin:16px 0 4px;flex-wrap:wrap}
+.mvleg i{display:inline-block;width:18px;height:11px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.mv.wd .mvc{font-size:17px;padding:11px 18px}.mv.wd .mvs{font-size:14px;padding:7px 13px}.mv.wd .mvs.l2{font-size:12px;padding:5px 10px}.mv.wd .mvm{font-size:13px;padding:6px 11px}.mv.wd>[data-k] small{font-size:10.5px}.mv.wd .mvadd{font-size:12px}
 /* editor */
 .tb{display:flex;align-items:center;gap:6px;padding:calc(var(--sit,env(safe-area-inset-top)) + 8px) 10px 8px;border-bottom:1px solid var(--line);background:var(--bg)}
 .tbt{flex:1;min-width:0;font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:8px 6px;cursor:pointer;text-align:left}
@@ -233,6 +256,7 @@ html.eed #dc{display:none!important}
     <aside id="side" hidden></aside>
     <div class="hd"><div class="hl"><button class="ib nb" data-a="fback" aria-label="Voltar" id="b-fback" hidden></button><div><h1 id="l-ttl">Trama</h1><div class="sub" id="l-sub"></div></div></div><div class="hb"><button class="ib nb" data-a="lsearch" aria-label="Buscar" id="b-lsrch"></button><button class="ib nb" data-a="fmenu" aria-label="Opções do assunto" id="b-fmenu" hidden></button><button class="ib nb" data-a="settings" aria-label="Configurações" id="b-set"></button></div></div>
     <div id="lsr" hidden><input type="text" id="lq" placeholder="Buscar mapas, assuntos e tópicos" autocomplete="off" autocapitalize="off"><button data-a="lsclose" id="lsx">Fechar</button></div>
+    <div id="vbar" hidden><div id="crumb"></div><div class="seg"><button data-a="vmode" data-v="mapa">Mapa</button><button data-a="vmode" data-v="lista">Lista</button></div></div>
     <div id="list"></div>
     <button class="fab" data-a="newmap" id="b-new"></button>
   </div>
@@ -268,7 +292,7 @@ html.eed #dc{display:none!important}
 <input type="file" id="f-imp" accept="application/json,.json" hidden>
 <script>
 'use strict';
-const VER='v20';
+const VER='v21';
 const EQ=new URLSearchParams(location.search).get('embed'),EED=EQ==='edit',EMB=EQ!==null&&!EED;
 const FONT="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
 const FALL={sans:"-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif",serif:"Georgia,'Times New Roman',serif",mono:"Menlo,Consolas,'Courier New',monospace",hand:"'Marker Felt','Comic Sans MS',cursive"};
@@ -1240,16 +1264,51 @@ function levelHtml(p,all,wide){const kids=fdKids(p,all),here=fdMaps(p,false);let
 function fdShort(t){if(!t)return'';const d=new Date(t),n=new Date(),k=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);return k<=0?'hoje':k===1?'ontem':d.getDate()+' '+MO[d.getMonth()]+(d.getFullYear()!==n.getFullYear()?' '+d.getFullYear():'')}
 const WD=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],MO=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 function fdxPrune(){if(!FDX.length)return;const fs=listMaps().map(fdOf).filter(Boolean),n=FDX.filter(x=>!fs.some(f=>fdIn(f,x)));if(n.length!==FDX.length){FDX=n;fdxSave()}}
+const VM={get v(){try{return localStorage.getItem('trama-vw')==='mapa'?'mapa':'lista'}catch(e){return'lista'}},set v(x){try{localStorage.setItem('trama-vw',x)}catch(e){}}};
+const MVI='<svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="1.8" fill="#8d8f95"/><path d="M5 5L1.5 2M5 5L8.5 2M5 5V9" stroke="#8d8f95" stroke-width="1"/></svg>';
+/* v21: modo mapa. O assunto atual no centro, subassuntos cheios e mapas com contorno; dois níveis por vez */
+function mapView(box,p,all){const W=Math.max(300,box.clientWidth||innerWidth-40),wd=W>=560;box.classList.toggle('wd',wd);
+  box.innerHTML=`<button class="mvc" data-k="0" style="visibility:hidden;white-space:nowrap">${esc(p?fdLeaf(p):'Trama')}</button>`;const rw=box.firstChild.offsetWidth;
+  const X1=Math.round(Math.min(Math.max(clamp(W*.34,118,300),rw+22),W*.42)),X2=Math.round(X1+clamp(W*.36,126,360)),mw1=X2-X1-18,mw2=Math.max(96,W-X2-2),pc=p?fdCol(p):'#85878d',N=[];
+  const add=(o)=>{o.k=N.length;N.push(o);return o};
+  const root=add({t:'c',x:0,mw:X1-20});
+  const it=[];
+  fdKids(p,all).forEach(k=>{const c=fdCol(k),sub=[...fdKids(k,all).map(z=>({t:'s',p:z,c,l:2})),...fdMaps(k,false).map(m=>({t:'m',m,c,l:2}))],lim=6;
+    const ch=sub.length>lim?sub.slice(0,lim-1).concat([{t:'x',p:k,n:sub.length-lim+1,c}]):sub;
+    it.push(add({t:'s',p:k,c,l:1,x:X1,mw:mw1,ch:ch.map(o=>add(Object.assign(o,{x:X2,mw:mw2})))}))});
+  fdMaps(p,false).forEach(m=>it.push(add({t:'m',m,c:pc,l:1,x:X1,mw:mw1,ch:[]})));
+  it.push(add({t:'a',x:X1,mw:mw1,ch:[]}));
+  const html=o=>{const st=`style="--c:${o.c||pc};max-width:${o.mw}px"`;
+    if(o.t==='c')return `<button data-k="${o.k}" class="mvc" ${p?'data-a="fmenu"':''} ${st}>${esc(p?fdLeaf(p):'Trama')}</button>`;
+    if(o.t==='s')return `<button data-k="${o.k}" class="mvs${o.l===2?' l2':''}" data-fd="${esc(o.p)}" data-lp="s" ${st}>${esc(fdLeaf(o.p))}<small>${fdMeta(o.p,all)}</small></button>`;
+    if(o.t==='m'){const m=o.m;return `<button data-k="${o.k}" class="mvm" data-id="${m.id}" data-lp="m" ${st}>${MVI}${esc(m.name)}<small>${countAll(m.root)} tópicos${o.l===1?' · '+fdShort(m.up):''}</small></button>`}
+    if(o.t==='x')return `<button data-k="${o.k}" class="mvx" data-fd="${esc(o.p)}" ${st}>+ ${o.n} em ${esc(fdLeaf(o.p))}</button>`;
+    return `<button data-k="${o.k}" class="mvadd" data-a="mvadd" ${st}>+ ${p?'assunto ou mapa':'assunto ou mapa'}</button>`};
+  box.innerHTML=N.map(html).join('');const E=[...box.querySelectorAll('[data-k]')];
+  const pad=14,g1=wd?18:14,g2=wd?10:8;let y=pad;
+  it.forEach(o=>{o.h=E[o.k].offsetHeight;let sh=0;o.ch.forEach(c=>{c.h=E[c.k].offsetHeight;sh+=c.h});sh+=g2*Math.max(0,o.ch.length-1);const bh=Math.max(o.h,sh);
+    o.cy=y+bh/2;o.y=o.cy-o.h/2;let cy=o.cy-sh/2;o.ch.forEach(c=>{c.y=cy;c.cy=cy+c.h/2;cy+=c.h+g2});y+=bh+g1});
+  const H=Math.max(y-g1+pad,140);root.h=E[root.k].offsetHeight;root.cy=it.length?(it[0].cy+it[it.length-1].cy)/2:H/2;root.y=root.cy-root.h/2;
+  const pos=o=>{const e=E[o.k];e.style.left=o.x+'px';e.style.top=Math.round(o.y!=null?o.y:o.cy-o.h/2)+'px'};pos(root);it.forEach(o=>{pos(o);o.ch.forEach(pos)});
+  const cv=(a,b,c,d,col,w,op,da)=>{const m=(a+c)/2;return `<path d="M${a} ${b}C${m} ${b} ${m} ${d} ${c} ${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity="${op}"${da?` stroke-dasharray="${da}"`:''}/>`};
+  const rx=E[root.k].offsetWidth;let sv='';
+  it.forEach(o=>{sv+=o.t==='s'?cv(rx,root.cy,X1,o.cy,o.c,wd?4.5:3.5,1):o.t==='m'?cv(rx,root.cy,X1,o.cy,o.c,2,.7):cv(rx,root.cy,X1,o.cy,'#44464c',1.5,1,'4 4');
+    const ex=X1+E[o.k].offsetWidth;o.ch.forEach(c=>{if(c.t!=='x')sv+=cv(ex,o.cy,X2,c.cy,o.c,1.6,.6)})});
+  box.style.height=Math.ceil(H)+'px';box.insertAdjacentHTML('afterbegin',`<svg class="mvl" width="${W}" height="${Math.ceil(H)}" aria-hidden="true">${sv}</svg>`)}
+function openMvAdd(){const p=S.folder||'';openSheet(shHead('Adicionar'+(p?' em '+fdLeaf(p):''),'Cancelar')+`<div class="sr" data-ad="s"><span>${p?'Novo subassunto':'Novo assunto'}</span><span>abre o nível</span></div><div class="sr" data-ad="m"><span>Novo mapa aqui</span><span>abre o editor</span></div>`,r=>{bindClose(r);onSheet(r,'[data-ad]',el=>{closeSheet(true);if(el.dataset.ad==='s')newFolder(n=>openFolder(n),p);else openNewMap()})})}
+function crumbHtml(p){if(!p)return '<b>Todos os assuntos</b>';const g=p.split('/');return `<button data-a="fhome">Trama</button>`+g.map((x,i)=>'<i>›</i>'+(i===g.length-1?`<b>${esc(x)}</b>`:`<button data-fd="${esc(g.slice(0,i+1).join('/'))}">${esc(x)}</button>`)).join('')}
 function renderList(){fdxPrune();const ms=listMaps(),el=$('#list'),all=fdAll(),dot=`<span class="syncdot ${SYN.state==='ok'?'ok':SYN.state==='er'?'er':''}"></span>`;
   if(S.folder&&!all.has(S.folder))S.folder=null;const p=S.folder||'',inF=!!p;
   $('#b-fback').hidden=!inF;$('#b-fmenu').hidden=!inF;$('#b-set').hidden=inF||document.body.classList.contains('wide');
   const lr=$('#lsr');lr.hidden=!S.lsr;
-  if(inF){$('#l-ttl').textContent=fdLeaf(p);$('#l-sub').innerHTML=dot+esc(['Trama',...p.split('/')].join(' › '))+' · '+nMap(fdMaps(p,true).length)}
+  if(inF){$('#l-ttl').textContent=fdLeaf(p);$('#l-sub').innerHTML=dot+fdMeta(p,all)}
   else{const d=new Date();$('#l-ttl').innerHTML=LW()==='mac'||LW()==='pad'?'Todos os assuntos':`<span class="logo">${LOGO}</span>Trama`;$('#l-sub').innerHTML=dot+WD[d.getDay()]+', '+d.getDate()+' '+MO[d.getMonth()]+' · '+nMap(ms.length)}
   document.documentElement.style.setProperty('--fc',inF?fdCol(p):'#2c2d31');
+  const vb=$('#vbar'),vm=VM.v;vb.hidden=!!(S.lsr&&S.lq)||(!ms.length&&!all.size);$('#crumb').innerHTML=crumbHtml(p);vb.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===vm));
   if(S.lsr&&S.lq){el.innerHTML=searchHtml(S.lq,all);return}
   if(!ms.length&&!all.size){el.innerHTML=`<div class="empty">Nenhum mapa ainda.<br>Toque em Novo mapa e escolha um modelo de estudo, brainstorming, consultório ou planejamento.<br><br><button class="fadd" data-a="newfd">+ criar um assunto</button></div>`;return}
   const lw=LW(),side=lw==='mac'||lw==='pad';document.body.classList.toggle('wide',side);document.body.dataset.lw=lw;$('#side').hidden=!side;if(side)$('#side').innerHTML=sideHtml(p,all);
+  if(vm==='mapa'){el.innerHTML='<div class="mv"></div><div class="mvleg"><span><i style="background:#a4a6ac"></i>assunto (abre o nível)</span><span><i style="border:1px solid #a4a6ac"></i>mapa (abre o editor)</span><span>segure para editar</span></div>';mapView(el.firstChild,p,all);return}
   if(lw==='mac'&&p){const g=p.split('/'),cols=[];for(let i=1;i<g.length;i++){const pre=g.slice(0,i).join('/'),selp=g.slice(0,i+1).join('/');cols.push(`<div class="col"><div class="clb">${esc(g[i-1])}</div><div class="fio">${fdKids(pre,all).map(k=>fioNode(k,all,false,k===selp)).join('')}</div></div>`)}
     cols.push(`<div class="col last"><div class="clb">${esc(fdLeaf(p))}</div>${levelHtml(p,all,false)}</div>`);el.innerHTML=`<div class="cols">${cols.join('')}</div>`;const cc=el.querySelector('.cols');cc.scrollLeft=cc.scrollWidth;return}
   el.innerHTML=levelHtml(p,all,lw!=='phone')}
@@ -1275,15 +1334,15 @@ function openMoveSheet(id){const m=D.recs[id]&&D.recs[id].v;if(!m)return;const c
   openSheet(shHead('Mover para assunto','Cancelar')+`<div class="note">${esc(m.name)}</div><div class="sr" data-mv=""><span${!cur?' style="font-weight:600"':''}>Trama (sem assunto)</span><span>${fdMaps('',false).length}${!cur?' '+mkSvg('check',16,'#4c8dff'):''}</span></div>${treeRows(fdTree(all),'data-mv',cur)}<div class="sr" data-mvn="1"><span>+ Novo assunto${S.folder?' em '+esc(fdLeaf(S.folder)):''}</span></div>`,r=>{bindClose(r);
     const done=n=>{closeSheet(true);if(setFd(m,n)){renderList();toast('Movido para '+(fdLeaf(n)||'Trama'))}};
     onSheet(r,'[data-mv]',el=>done(el.dataset.mv));onSheet(r,'[data-mvn]',()=>{closeSheet(true);newFolder(n=>done(n),S.folder||'')})},{tall:true})}
-function openFolderMenu(){const p=S.folder;if(!p)return;const all=fdAll(),nm=fdLeaf(p);
+function openFolderMenu(q){const p=q||S.folder;if(!p)return;const cur=p===S.folder;const all=fdAll(),nm=fdLeaf(p);
   openSheet(shHead(nm)+`<div class="note">${esc(['Trama',...p.split('/')].join(' › '))} · ${fdMeta(p,all)}</div><div class="sr" data-f="sub"><span>Novo subassunto</span><span>dentro de ${esc(nm)}</span></div><div class="sr" data-f="ren"><span>Renomear</span></div><div class="sr" data-f="mv"><span>Mover para…</span><span>${esc(fdLeaf(fdPar(p))||'Trama')}</span></div><div class="sr" data-f="un" style="color:#ff6b61"><span>Desfazer assunto</span><span>tudo sobe um nível</span></div><div class="note">Desfazer não apaga mapas: eles e os subassuntos sobem para ${esc(fdLeaf(fdPar(p))||'o topo')}.</div>`,r=>{bindClose(r);
     onSheet(r,'[data-f]',el=>{const a=el.dataset.f;closeSheet(true);
       if(a==='sub')newFolder(n=>openFolder(n),p);
-      else if(a==='ren')askText('Renomear assunto',nm,v=>{const n=fdSeg(v);if(!n||n===nm)return;const to=fdJoin(fdPar(p),n);fdRepath(p,to);S.folder=to;renderList();toast('Assunto renomeado')});
-      else if(a==='mv'){const dests=fdTree(fdAll(),p);openSheet(shHead('Mover '+nm+' para','Cancelar')+`<div class="sr" data-to=""><span>Trama (topo)</span></div>${treeRows(dests,'data-to',fdPar(p))}`,r2=>{bindClose(r2);onSheet(r2,'[data-to]',e2=>{const d=e2.dataset.to;closeSheet(true);if(d===fdPar(p))return;const to=fdJoin(d,nm);fdRepath(p,to);S.folder=to;renderList();toast('Movido para '+(fdLeaf(d)||'Trama'))})},{tall:true})}
+      else if(a==='ren')askText('Renomear assunto',nm,v=>{const n=fdSeg(v);if(!n||n===nm)return;const to=fdJoin(fdPar(p),n);fdRepath(p,to);if(cur)S.folder=to;renderList();toast('Assunto renomeado')});
+      else if(a==='mv'){const dests=fdTree(fdAll(),p);openSheet(shHead('Mover '+nm+' para','Cancelar')+`<div class="sr" data-to=""><span>Trama (topo)</span></div>${treeRows(dests,'data-to',fdPar(p))}`,r2=>{bindClose(r2);onSheet(r2,'[data-to]',e2=>{const d=e2.dataset.to;closeSheet(true);if(d===fdPar(p))return;const to=fdJoin(d,nm);fdRepath(p,to);if(cur)S.folder=to;renderList();toast('Movido para '+(fdLeaf(d)||'Trama'))})},{tall:true})}
       else if(a==='un'){const k=fdMaps(p,true).length;if(k&&!confirm('Desfazer "'+nm+'"? '+nMap(k)+' e os subassuntos sobem um nível.'))return;const par=fdPar(p);
         listMaps().forEach(m=>{const f=fdOf(m);if(f===p)setFd(m,par);else if(fdIn(f,p))setFd(m,fdJoin(par,f.slice(p.length+1)))});
-        FDX=FDX.filter(x=>x!==p).map(x=>fdIn(x,p)?fdJoin(par,x.slice(p.length+1)):x);fdxSave();S.folder=par||null;renderList();toast('Assunto desfeito')}})})}
+        FDX=FDX.filter(x=>x!==p).map(x=>fdIn(x,p)?fdJoin(par,x.slice(p.length+1)):x);fdxSave();if(cur)S.folder=par||null;renderList();toast('Assunto desfeito')}})})}
 function openMap(id){const r=D.recs[id];if(!r||!r.v)return;tabStash();M=r.v;const t=tabEnter(id),keep=t.un&&t.v===M;UN=keep?t.un:{st:[],rd:[]};S.sel=null;S.selRel=null;S.relFrom=null;S.q='';S.edit=null;showView('ed');renderTabs();draw();if(keep&&t.vw){VW.x=t.vw.x;VW.y=t.vw.y;VW.k=t.vw.k;applyVW()}else requestAnimationFrame(()=>{fitView()});if(typeof syncPull==='function')syncSoon()}
 function showView(v){S.view=v;if(v==='ed'&&S.lsr){S.lsr=false;S.lq='';$('#lq').value=''}if(v==='list')S.nav=[];$('#v-list').hidden=v!=='list';$('#v-ed').hidden=v!=='ed';if(v==='list'){tabsClean();renderList()}}
 function goHome(toList){if(S.edit)endEdit(true);closeSheet(true);flushPersist();tabStash();if(M)leaveGc(M);
@@ -1650,18 +1709,24 @@ function openMore(){openSheet(shHead(M.name)+`<div class="sr" data-m="ren"><span
 function bindUI(){
   document.addEventListener('click',e=>{const t=e.target;
     const a=t.closest&&t.closest('[data-a]');if(a){const k=a.dataset.a;
-      if(k==='settings')openSettings();else if(k==='fback')openFolder(fdPar(S.folder||'')||null);else if(k==='fmenu')openFolderMenu();else if(k==='fhome')openFolder(null);else if(k==='newtop')newFolder(n=>openFolder(n),'');else if(k==='newfolder'||k==='newfd')newFolder(n=>openFolder(n),S.folder||'');else if(k==='mdr'){MDR.on=!MDR.on;a.parentElement.classList.toggle('on',MDR.on)}else if(k==='lsearch'){S.lsr=!S.lsr;if(!S.lsr){S.lq='';$('#lq').value=''}renderList();if(S.lsr)setTimeout(()=>$('#lq').focus(),30)}else if(k==='lsclose'){S.lsr=false;S.lq='';$('#lq').value='';renderList()}else if(k==='newmap')openNewMap();else if(k==='home')goHome();else if(k==='rename')askText('Renomear mapa',M.name,v=>{pushUndo();M.name=v;touch(M);updateBars()});
+      if(S.lpF){S.lpF=0;return}if(k==='vmode'){VM.v=a.dataset.v;$('#list').scrollTop=0;renderList();return}if(k==='mvadd'){openMvAdd();return}if(k==='settings')openSettings();else if(k==='fback')openFolder(fdPar(S.folder||'')||null);else if(k==='fmenu')openFolderMenu();else if(k==='fhome')openFolder(null);else if(k==='newtop')newFolder(n=>openFolder(n),'');else if(k==='newfolder'||k==='newfd')newFolder(n=>openFolder(n),S.folder||'');else if(k==='mdr'){MDR.on=!MDR.on;a.parentElement.classList.toggle('on',MDR.on)}else if(k==='lsearch'){S.lsr=!S.lsr;if(!S.lsr){S.lq='';$('#lq').value=''}renderList();if(S.lsr)setTimeout(()=>$('#lq').focus(),30)}else if(k==='lsclose'){S.lsr=false;S.lq='';$('#lq').value='';renderList()}else if(k==='newmap')openNewMap();else if(k==='home')goHome();else if(k==='rename')askText('Renomear mapa',M.name,v=>{pushUndo();M.name=v;touch(M);updateBars()});
       else if(k==='undo')undo();else if(k==='redo')redo();else if(k==='search')openSearch();else if(k==='mstyle')openMapStyle();else if(k==='export')openExport();else if(k==='mtext')openMore();
       else if(k==='zin'||k==='zout'){const cv=$('#cv');zoomAt(k==='zin'?1.25:.8,cv.clientWidth/2,cv.clientHeight/2)}else if(k==='fit')fitView();else if(k==='snext')searchNext();else if(k==='sclose')closeSearch();return}
     const b=t.closest&&t.closest('[data-b]');if(b&&!b.classList.contains('off')){barAction(b.dataset.b);return}
     const mo=t.closest&&t.closest('[data-more]');if(mo){e.stopPropagation();openMapMenu(mo.dataset.more);return}
-    const fd=t.closest&&t.closest('#list [data-fd],#side [data-fd]');if(fd){openFolder(fd.dataset.fd);return}
+    if(S.lpF){S.lpF=0;e.preventDefault();return}
+    const fd=t.closest&&t.closest('#list [data-fd],#side [data-fd],#crumb [data-fd]');if(fd){openFolder(fd.dataset.fd);return}
     const tp=t.closest&&t.closest('#list [data-tp]');if(tp){const nd=tp.dataset.nd;openMap(tp.dataset.tp);setTimeout(()=>{if(M&&findNode(nd)){S.sel=nd;draw();centerOn(nd)}},160);return}
     const c=t.closest&&t.closest('#list [data-id]');if(c)openMap(c.dataset.id)});
   $('#lq').addEventListener('input',e=>{S.lq=e.target.value.trim();renderList()});
   $('#lq').addEventListener('keydown',e=>{if(e.key==='Escape'){S.lsr=false;S.lq='';e.target.value='';renderList()}});
   $('#sq').addEventListener('input',e=>{S.q=e.target.value;S.qi=0;searchUpdate();if(S.hits&&S.hits.length){S.sel=S.hits[0];draw();centerOn(S.hits[0])}});
   $('#sq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchNext()}else if(e.key==='Escape')closeSearch()});
+  {const L=$('#list');let lt=0,sx=0,sy=0;const fire=el=>{S.lpF=1;setTimeout(()=>{S.lpF=0},800);if(el.dataset.lp==='s')openFolderMenu(el.dataset.fd);else openMapMenu(el.dataset.id)};
+   L.addEventListener('pointerdown',e=>{const el=e.target.closest&&e.target.closest('[data-lp]');clearTimeout(lt);if(!el)return;sx=e.clientX;sy=e.clientY;lt=setTimeout(()=>fire(el),520)});
+   L.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-sx,e.clientY-sy)>10)clearTimeout(lt)});
+   ['pointerup','pointercancel','scroll'].forEach(ev=>L.addEventListener(ev,()=>clearTimeout(lt),{passive:true}));
+   L.addEventListener('contextmenu',e=>{const el=e.target.closest&&e.target.closest('[data-lp]');if(!el)return;e.preventDefault();clearTimeout(lt);if(!S.lpF)fire(el)})}
   const tbs=$('#tabs');tbs.addEventListener('click',e=>{const x=e.target.closest('[data-tabx]');if(x){e.stopPropagation();closeTab(x.dataset.tabx);return}const t=e.target.closest('[data-tab]');if(t)switchTab(t.dataset.tab)});
   tbs.addEventListener('auxclick',e=>{if(e.button!==1)return;const t=e.target.closest('[data-tab]');if(t){e.preventDefault();closeTab(t.dataset.tab)}});
   window.addEventListener('resize',()=>{if(S.view==='ed'&&SC)applyVW();else if(S.view==='list'){clearTimeout(bindUI.rt);bindUI.rt=setTimeout(renderList,120)}});
