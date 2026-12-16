@@ -94,6 +94,29 @@ input,textarea{font:inherit}
 .sres b{display:block;font-size:14px;font-weight:500}.sres small{display:block;font-size:11px;color:var(--mut);margin-top:3px}
 .lbl{margin-top:14px}
 .kd{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:9px;vertical-align:1px}
+
+/* v20: Mac e iPad */
+#side{position:absolute;left:0;top:0;bottom:0;width:300px;background:#0f1012;border-right:1px solid var(--line);overflow-y:auto;padding:calc(var(--sit,env(safe-area-inset-top)) + 26px) 22px 70px;z-index:2}#side[hidden]{display:none}
+.sdh{display:flex;align-items:center;gap:9px}.sdh .logo{display:inline-flex}.sdt{font-family:ui-serif,'New York','Iowan Old Style',Georgia,serif;font-size:26px;cursor:pointer}
+.sds{font-size:10px;color:#6f7177;margin:4px 0 22px 33px}
+#side .fnt{font-size:22px}#side .kn{width:16px;height:16px;top:6px}#side .fn{padding-bottom:22px}#side .fio::before{background:#2c2d31}
+.sdf{position:absolute;left:22px;right:22px;bottom:18px;display:flex;justify-content:space-between;font-size:10px;color:#6f7177;align-items:center}.sdf button{font-size:10px;color:#a4a6ac}
+body.wide #v-list>.hd,body.wide #lsr,body.wide #list{margin-left:300px}
+body.wide #list{padding:20px 40px 110px}body.wide .hd{padding-left:40px;padding-right:32px}
+body:not([data-lw=phone]) #list{padding-left:40px;padding-right:40px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));column-gap:44px}
+.lgrid::before{display:none}.lgrid .fn{border-left:2px solid color-mix(in srgb,var(--c) 35%,transparent);margin-left:8px;padding-left:28px}.lgrid .kn{left:-10px}
+.fn.deep .fnt{font-size:30px}
+.gs{margin-top:12px}.gi{padding:6px 0 4px}.gh{display:flex;align-items:center;gap:10px;font-size:14px;color:#eceef1;padding:3px 0}.gh i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--c);flex:none}
+.gz{display:block;font-size:12.5px;color:#8d8f95;padding:4px 0 2px 19px;border-left:1px solid color-mix(in srgb,var(--c) 40%,transparent);margin-left:4px;text-align:left}
+body:not([data-lw=phone]) .mdr{margin-left:0}
+.fadd.wd{margin:0 0 18px 36px}
+.cols{display:flex;gap:44px;overflow-x:auto;min-height:100%;padding-bottom:20px}
+.col{flex:0 0 300px;min-width:0}.col.last{flex:0 0 360px}
+.clb{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#6f7177;margin-bottom:16px}
+.col .fn{padding-bottom:20px}.col .fnt{font-size:24px}
+.fn.sel .kn{box-shadow:0 0 0 5px var(--bg),0 0 0 7px var(--c),0 0 22px var(--c)}.fn.sel .fnt{color:#fff}
+#side .fn.sel .fsr span:first-child{color:#e2e4e8}
 /* editor */
 .tb{display:flex;align-items:center;gap:6px;padding:calc(var(--sit,env(safe-area-inset-top)) + 8px) 10px 8px;border-bottom:1px solid var(--line);background:var(--bg)}
 .tbt{flex:1;min-width:0;font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:8px 6px;cursor:pointer;text-align:left}
@@ -207,6 +230,7 @@ html.eed #dc{display:none!important}
 <body>
 <div id="app">
   <div id="v-list" class="view">
+    <aside id="side" hidden></aside>
     <div class="hd"><div class="hl"><button class="ib nb" data-a="fback" aria-label="Voltar" id="b-fback" hidden></button><div><h1 id="l-ttl">Trama</h1><div class="sub" id="l-sub"></div></div></div><div class="hb"><button class="ib nb" data-a="lsearch" aria-label="Buscar" id="b-lsrch"></button><button class="ib nb" data-a="fmenu" aria-label="Opções do assunto" id="b-fmenu" hidden></button><button class="ib nb" data-a="settings" aria-label="Configurações" id="b-set"></button></div></div>
     <div id="lsr" hidden><input type="text" id="lq" placeholder="Buscar mapas, assuntos e tópicos" autocomplete="off" autocapitalize="off"><button data-a="lsclose" id="lsx">Fechar</button></div>
     <div id="list"></div>
@@ -244,7 +268,7 @@ html.eed #dc{display:none!important}
 <input type="file" id="f-imp" accept="application/json,.json" hidden>
 <script>
 'use strict';
-const VER='v19';
+const VER='v20';
 const EQ=new URLSearchParams(location.search).get('embed'),EED=EQ==='edit',EMB=EQ!==null&&!EED;
 const FONT="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
 const FALL={sans:"-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif",serif:"Georgia,'Times New Roman',serif",mono:"Menlo,Consolas,'Courier New',monospace",hand:"'Marker Felt','Comic Sans MS',cursive"};
@@ -1202,11 +1226,13 @@ function setFd(m,p){p=fdNorm(p);if(fdOf(m)===p)return false;if(p)m.fd=p;else del
 function folderList(){const o=new Map();listMaps().forEach(m=>{const f=fdOf(m);if(!f)return;if(!o.has(f))o.set(f,[]);o.get(f).push(m)});return [...o.entries()].sort((a,b)=>a[0].localeCompare(b[0],'pt-BR'))}
 const SERIF="ui-serif,'New York','Iowan Old Style',Georgia,serif";
 function mapRow(m,p){return `<div class="mr" data-id="${m.id}"><div class="mt" style="background:${themeOf(m).bg}">${thumbFor(m)}</div><div class="mi"><b>${esc(m.name)}</b><small>${p!=null?esc(p||'Trama')+' · ':''}${countAll(m.root)} tópicos · ${fdShort(m.up)}</small></div><button class="cm" data-more="${m.id}">${uiIcon('more',18)}</button></div>`}
-function fioNode(p,all,big){const c=fdCol(p),kids=fdKids(p,all),ms=fdMaps(p,true),last=ms[0];
-  return `<div class="fn" style="--c:${c}"><button class="fnh" data-fd="${esc(p)}"><i class="kn"></i><span class="fnt">${esc(fdLeaf(p))}</span><span class="fnw">${last?fdShort(last.up):''}</span></button><div class="fnm">${fdMeta(p,all)}</div>${kids.length?`<div class="fns">${kids.map(k=>`<button class="fsr" data-fd="${esc(k)}"><span>${esc(fdLeaf(k))}</span><span class="ar">›</span></button>`).join('')}</div>`:''}</div>`}
-const MDR={get on(){try{return localStorage.getItem('trama-mdr')==='1'}catch(e){return false}},set on(v){try{localStorage.setItem('trama-mdr',v?'1':'0')}catch(e){}}};
-function levelHtml(p,all){const kids=fdKids(p,all),here=fdMaps(p,false);let h='';
-  if(kids.length)h+=`<div class="fio">${kids.map(k=>fioNode(k,all)).join('')}<button class="fadd" data-a="newfd">+ ${p?'novo subassunto':'novo assunto'}</button></div>`;
+function fioNode(p,all,deep,sel){const c=fdCol(p),kids=fdKids(p,all),ms=fdMaps(p,true),last=ms[0];
+  if(deep)return `<div class="fn deep${sel?' sel':''}" style="--c:${c}"><button class="fnh" data-fd="${esc(p)}"><i class="kn"></i><span class="fnt">${esc(fdLeaf(p))}</span><span class="fnw">${last?fdShort(last.up):''}</span></button><div class="fnm">${fdMeta(p,all)}</div>${kids.length?`<div class="gs">${kids.map(k=>{const g=fdKids(k,all);return `<div class="gi"><button class="gh" data-fd="${esc(k)}"><i></i>${esc(fdLeaf(k))}</button>${g.map(z=>`<button class="gz" data-fd="${esc(z)}">${esc(fdLeaf(z))}</button>`).join('')}</div>`}).join('')}</div>`:''}</div>`;
+  return `<div class="fn${sel?' sel':''}" style="--c:${c}"><button class="fnh" data-fd="${esc(p)}"><i class="kn"></i><span class="fnt">${esc(fdLeaf(p))}</span><span class="fnw">${last?fdShort(last.up):''}</span></button><div class="fnm">${fdMeta(p,all)}</div>${kids.length?`<div class="fns">${kids.map(k=>`<button class="fsr" data-fd="${esc(k)}"><span>${esc(fdLeaf(k))}</span><span class="ar">›</span></button>`).join('')}</div>`:''}</div>`}
+const MDR={get on(){try{const v=localStorage.getItem('trama-mdr');return v==null?LW()!=='phone':v==='1'}catch(e){return false}},set on(v){try{localStorage.setItem('trama-mdr',v?'1':'0')}catch(e){}}};
+const LW=()=>{const w=innerWidth;return w>=1280?'mac':w>=1000?'pad':w>=700?'two':'phone'};
+function levelHtml(p,all,wide){const kids=fdKids(p,all),here=fdMaps(p,false);let h='';
+  if(kids.length)h+=`<div class="fio${wide?' lgrid':''}">${kids.map(k=>fioNode(k,all,wide)).join('')}${wide?'':`<button class="fadd" data-a="newfd">+ ${p?'novo subassunto':'novo assunto'}</button>`}</div>${wide?`<button class="fadd wd" data-a="newfd">+ ${p?'novo subassunto':'novo assunto'}</button>`:''}`;
   if(here.length){if(kids.length)h+=`<div class="mdr${MDR.on?' on':''}"><button class="mdh" data-a="mdr"><span class="ar">›</span><span>Mapas neste nível</span><span class="n">${here.length}</span></button><div class="mdb">${here.map(m=>mapRow(m)).join('')}</div></div>`;
     else h+=`<div class="lbl">${nMap(here.length)}</div><div class="mrl">${here.map(m=>mapRow(m)).join('')}</div>`}
   if(!kids.length)h+=`<button class="fadd solo" data-a="newfd">+ ${p?'subassunto':'novo assunto'}</button>`;
@@ -1216,14 +1242,19 @@ const WD=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],MO=[
 function fdxPrune(){if(!FDX.length)return;const fs=listMaps().map(fdOf).filter(Boolean),n=FDX.filter(x=>!fs.some(f=>fdIn(f,x)));if(n.length!==FDX.length){FDX=n;fdxSave()}}
 function renderList(){fdxPrune();const ms=listMaps(),el=$('#list'),all=fdAll(),dot=`<span class="syncdot ${SYN.state==='ok'?'ok':SYN.state==='er'?'er':''}"></span>`;
   if(S.folder&&!all.has(S.folder))S.folder=null;const p=S.folder||'',inF=!!p;
-  $('#b-fback').hidden=!inF;$('#b-fmenu').hidden=!inF;$('#b-set').hidden=inF;
+  $('#b-fback').hidden=!inF;$('#b-fmenu').hidden=!inF;$('#b-set').hidden=inF||document.body.classList.contains('wide');
   const lr=$('#lsr');lr.hidden=!S.lsr;
   if(inF){$('#l-ttl').textContent=fdLeaf(p);$('#l-sub').innerHTML=dot+esc(['Trama',...p.split('/')].join(' › '))+' · '+nMap(fdMaps(p,true).length)}
-  else{const d=new Date();$('#l-ttl').innerHTML=`<span class="logo">${LOGO}</span>Trama`;$('#l-sub').innerHTML=dot+WD[d.getDay()]+', '+d.getDate()+' '+MO[d.getMonth()]+' · '+nMap(ms.length)}
+  else{const d=new Date();$('#l-ttl').innerHTML=LW()==='mac'||LW()==='pad'?'Todos os assuntos':`<span class="logo">${LOGO}</span>Trama`;$('#l-sub').innerHTML=dot+WD[d.getDay()]+', '+d.getDate()+' '+MO[d.getMonth()]+' · '+nMap(ms.length)}
   document.documentElement.style.setProperty('--fc',inF?fdCol(p):'#2c2d31');
   if(S.lsr&&S.lq){el.innerHTML=searchHtml(S.lq,all);return}
   if(!ms.length&&!all.size){el.innerHTML=`<div class="empty">Nenhum mapa ainda.<br>Toque em Novo mapa e escolha um modelo de estudo, brainstorming, consultório ou planejamento.<br><br><button class="fadd" data-a="newfd">+ criar um assunto</button></div>`;return}
-  el.innerHTML=levelHtml(p,all)}
+  const lw=LW(),side=lw==='mac'||lw==='pad';document.body.classList.toggle('wide',side);document.body.dataset.lw=lw;$('#side').hidden=!side;if(side)$('#side').innerHTML=sideHtml(p,all);
+  if(lw==='mac'&&p){const g=p.split('/'),cols=[];for(let i=1;i<g.length;i++){const pre=g.slice(0,i).join('/'),selp=g.slice(0,i+1).join('/');cols.push(`<div class="col"><div class="clb">${esc(g[i-1])}</div><div class="fio">${fdKids(pre,all).map(k=>fioNode(k,all,false,k===selp)).join('')}</div></div>`)}
+    cols.push(`<div class="col last"><div class="clb">${esc(fdLeaf(p))}</div>${levelHtml(p,all,false)}</div>`);el.innerHTML=`<div class="cols">${cols.join('')}</div>`;const cc=el.querySelector('.cols');cc.scrollLeft=cc.scrollWidth;return}
+  el.innerHTML=levelHtml(p,all,lw!=='phone')}
+function sideHtml(p,all){const top=p.split('/')[0],d=new Date();
+  return `<div class="sdh"><span class="logo">${LOGO}</span><span class="sdt" data-a="fhome">Trama</span></div><div class="sds">${WD[d.getDay()]}, ${d.getDate()} ${MO[d.getMonth()]} · ${nMap(listMaps().length)}</div><div class="fio">${fdKids('',all).map(k=>k===top?fioNode(k,all,false,true):`<div class="fn" style="--c:${fdCol(k)}"><button class="fnh" data-fd="${esc(k)}"><i class="kn"></i><span class="fnt">${esc(k)}</span></button><div class="fnm">${fdMeta(k,all)}</div></div>`).join('')}<button class="fadd" data-a="newtop">+ novo assunto</button></div><div class="sdf"><span><span class="syncdot ${SYN.state==='ok'?'ok':SYN.state==='er'?'er':''}"></span>${SYN.state==='ok'?'sincronizado':SYN.state==='er'?'sem sincronizar':CFG?'conectado':'só neste aparelho'}</span><button data-a="settings">Configurações</button></div>`}
 const LOGO='<svg width="24" height="24" viewBox="0 0 26 26" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M3 9C9 9 9 17 13 17S17 9 23 9" stroke="currentColor" stroke-width="2"/><path d="M3 17C9 17 9 9 13 9S17 17 23 17" stroke="currentColor" stroke-width="2" opacity=".45"/></svg>';
 function searchHtml(q,all){const n=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),k=n(q);let h='';
   const fs=[...all].filter(p=>n(fdLeaf(p)).includes(k)).sort((a,b)=>a.localeCompare(b,'pt-BR')).slice(0,20);
@@ -1619,12 +1650,12 @@ function openMore(){openSheet(shHead(M.name)+`<div class="sr" data-m="ren"><span
 function bindUI(){
   document.addEventListener('click',e=>{const t=e.target;
     const a=t.closest&&t.closest('[data-a]');if(a){const k=a.dataset.a;
-      if(k==='settings')openSettings();else if(k==='fback')openFolder(fdPar(S.folder||'')||null);else if(k==='fmenu')openFolderMenu();else if(k==='newfolder'||k==='newfd')newFolder(n=>openFolder(n),S.folder||'');else if(k==='mdr'){MDR.on=!MDR.on;a.parentElement.classList.toggle('on',MDR.on)}else if(k==='lsearch'){S.lsr=!S.lsr;if(!S.lsr){S.lq='';$('#lq').value=''}renderList();if(S.lsr)setTimeout(()=>$('#lq').focus(),30)}else if(k==='lsclose'){S.lsr=false;S.lq='';$('#lq').value='';renderList()}else if(k==='newmap')openNewMap();else if(k==='home')goHome();else if(k==='rename')askText('Renomear mapa',M.name,v=>{pushUndo();M.name=v;touch(M);updateBars()});
+      if(k==='settings')openSettings();else if(k==='fback')openFolder(fdPar(S.folder||'')||null);else if(k==='fmenu')openFolderMenu();else if(k==='fhome')openFolder(null);else if(k==='newtop')newFolder(n=>openFolder(n),'');else if(k==='newfolder'||k==='newfd')newFolder(n=>openFolder(n),S.folder||'');else if(k==='mdr'){MDR.on=!MDR.on;a.parentElement.classList.toggle('on',MDR.on)}else if(k==='lsearch'){S.lsr=!S.lsr;if(!S.lsr){S.lq='';$('#lq').value=''}renderList();if(S.lsr)setTimeout(()=>$('#lq').focus(),30)}else if(k==='lsclose'){S.lsr=false;S.lq='';$('#lq').value='';renderList()}else if(k==='newmap')openNewMap();else if(k==='home')goHome();else if(k==='rename')askText('Renomear mapa',M.name,v=>{pushUndo();M.name=v;touch(M);updateBars()});
       else if(k==='undo')undo();else if(k==='redo')redo();else if(k==='search')openSearch();else if(k==='mstyle')openMapStyle();else if(k==='export')openExport();else if(k==='mtext')openMore();
       else if(k==='zin'||k==='zout'){const cv=$('#cv');zoomAt(k==='zin'?1.25:.8,cv.clientWidth/2,cv.clientHeight/2)}else if(k==='fit')fitView();else if(k==='snext')searchNext();else if(k==='sclose')closeSearch();return}
     const b=t.closest&&t.closest('[data-b]');if(b&&!b.classList.contains('off')){barAction(b.dataset.b);return}
     const mo=t.closest&&t.closest('[data-more]');if(mo){e.stopPropagation();openMapMenu(mo.dataset.more);return}
-    const fd=t.closest&&t.closest('#list [data-fd]');if(fd){openFolder(fd.dataset.fd);return}
+    const fd=t.closest&&t.closest('#list [data-fd],#side [data-fd]');if(fd){openFolder(fd.dataset.fd);return}
     const tp=t.closest&&t.closest('#list [data-tp]');if(tp){const nd=tp.dataset.nd;openMap(tp.dataset.tp);setTimeout(()=>{if(M&&findNode(nd)){S.sel=nd;draw();centerOn(nd)}},160);return}
     const c=t.closest&&t.closest('#list [data-id]');if(c)openMap(c.dataset.id)});
   $('#lq').addEventListener('input',e=>{S.lq=e.target.value.trim();renderList()});
@@ -1633,7 +1664,7 @@ function bindUI(){
   $('#sq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchNext()}else if(e.key==='Escape')closeSearch()});
   const tbs=$('#tabs');tbs.addEventListener('click',e=>{const x=e.target.closest('[data-tabx]');if(x){e.stopPropagation();closeTab(x.dataset.tabx);return}const t=e.target.closest('[data-tab]');if(t)switchTab(t.dataset.tab)});
   tbs.addEventListener('auxclick',e=>{if(e.button!==1)return;const t=e.target.closest('[data-tab]');if(t){e.preventDefault();closeTab(t.dataset.tab)}});
-  window.addEventListener('resize',()=>{if(S.view==='ed'&&SC)applyVW()});
+  window.addEventListener('resize',()=>{if(S.view==='ed'&&SC)applyVW();else if(S.view==='list'){clearTimeout(bindUI.rt);bindUI.rt=setTimeout(renderList,120)}});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){flushPersist()}else if(CFG)syncSoon()});
   window.addEventListener('pagehide',()=>{flushPersist()});window.addEventListener('online',()=>{if(CFG)syncSoon()})}
 async function boot(){setIcons();
