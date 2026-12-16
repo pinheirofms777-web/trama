@@ -40,6 +40,15 @@ input,textarea{font:inherit}
 .cn b{display:block;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cn small{display:block;color:var(--mut);font-size:11px;margin-top:3px}
 .cm{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:rgba(21,22,24,.72);color:#fff}
+.ib[hidden]{display:none}
+.hl{display:flex;align-items:flex-end;gap:12px;min-width:0}.hl>div{min-width:0}
+#l-ttl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbl{font-size:12px;color:#a4a6ac;letter-spacing:.04em;text-transform:uppercase;margin:4px 0 10px}
+.grid+.lbl{margin-top:24px}
+.fth{height:92px;position:relative;background:#1a1b1e;border-bottom:1px solid var(--line)}
+.fth .mini{position:absolute;width:62px;height:44px;border-radius:7px;border:1px solid var(--line);display:block}
+.fdot{position:absolute;left:12px;top:12px;width:6px;height:6px;border-radius:50%;display:block}
+.ft.fnew{border-style:dashed}.ft.fnew .fth{display:grid;place-items:center;color:var(--mut);background:none}
 .empty{padding:70px 30px;text-align:center;color:var(--mut);font-size:14px;line-height:1.6}
 .fab{position:absolute;right:20px;bottom:calc(var(--sib,env(safe-area-inset-bottom)) + 20px);background:var(--txt);color:#111;font-weight:700;font-size:15px;padding:14px 20px;border-radius:26px;display:flex;gap:8px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .syncdot{width:8px;height:8px;border-radius:50%;background:var(--mut);display:inline-block;margin-right:6px}
@@ -157,7 +166,7 @@ html.eed #dc{display:none!important}
 <body>
 <div id="app">
   <div id="v-list" class="view">
-    <div class="hd"><div><div class="sub" id="l-sub"></div><h1>Trama</h1></div><div class="hb"><button class="ib" data-a="settings" aria-label="Configurações" id="b-set"></button></div></div>
+    <div class="hd"><div class="hl"><button class="ib" data-a="fback" aria-label="Voltar às pastas" id="b-fback" hidden></button><div><div class="sub" id="l-sub"></div><h1 id="l-ttl">Trama</h1></div></div><div class="hb"><button class="ib" data-a="fmenu" aria-label="Opções da pasta" id="b-fmenu" hidden></button><button class="ib" data-a="settings" aria-label="Configurações" id="b-set"></button></div></div>
     <div id="list"></div>
     <button class="fab" data-a="newmap" id="b-new"></button>
   </div>
@@ -193,7 +202,7 @@ html.eed #dc{display:none!important}
 <input type="file" id="f-imp" accept="application/json,.json" hidden>
 <script>
 'use strict';
-const VER='v17';
+const VER='v18';
 const EQ=new URLSearchParams(location.search).get('embed'),EED=EQ==='edit',EMB=EQ!==null&&!EED;
 const FONT="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
 const FALL={sans:"-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif",serif:"Georgia,'Times New Roman',serif",mono:"Menlo,Consolas,'Courier New',monospace",hand:"'Marker Felt','Comic Sans MS',cursive"};
@@ -232,7 +241,7 @@ function readRastroCfg(){return new Promise(ok=>{let done=false;const fin=v=>{if
   }catch(_){fin(null)}})}
 /* estado */
 let D={recs:{}},VIEWS={},CFG=null,M=null,SC=null,G=new Map(),UN={st:[],rd:[]};
-const S={view:'list',ms:new Set(),lasso:false,lt:'free',sel:null,selRel:null,edit:null,newNode:null,relFrom:null,q:'',qi:0,sheet:null,tmpl:'blank',nav:[]};
+const S={view:'list',folder:null,ms:new Set(),lasso:false,lt:'free',sel:null,selRel:null,edit:null,newNode:null,relFrom:null,q:'',qi:0,sheet:null,tmpl:'blank',nav:[]};
 const dirty=new Set();let pT=0;
 const listMaps=()=>Object.values(D.recs).filter(r=>r&&r.v).map(r=>r.v).sort((a,b)=>(b.up||0)-(a.up||0));
 function schedPersist(){if(EMB)return;clearTimeout(pT);pT=setTimeout(flushPersist,350)}
@@ -681,7 +690,7 @@ function pickMap(cb,title){const ms=listMaps().filter(m=>!M||m.id!==M.id);
     const bindL=()=>onSheet(r,'[data-pm]',el=>{const id=el.dataset.pm;closeSheet(true);cb(id)});bindL();
     r.querySelector('#pmq').addEventListener('input',e=>{r.querySelector('#pml').innerHTML=li(e.target.value);bindL()})},{tall:true})}
 function newMapFromNode(id){const f=findNode(id);if(!f)return;const n=f.n;
-  askText('Nome do novo mapa',n.t||'Novo mapa',v=>{const m=newMapObj(v,{lay:M.lay,th:M.th,cn:M.cn,cb:M.cb,lw:M.lw,fs:M.fs,root:{id:uid(),t:v,c:[]}});['ff','bg','pl','tp','wl'].forEach(k=>{if(M[k]!==undefined)m[k]=M[k]});
+  askText('Nome do novo mapa',n.t||'Novo mapa',v=>{const m=newMapObj(v,{lay:M.lay,th:M.th,cn:M.cn,cb:M.cb,lw:M.lw,fs:M.fs,root:{id:uid(),t:v,c:[]}});['ff','bg','pl','tp','wl','fd'].forEach(k=>{if(M[k]!==undefined)m[k]=M[k]});
     addMap(m);pushUndo();n.mp=m.id;touch(M);draw();followMap(m.id);toast('Mapa criado e vinculado')})}
 function openBacklinks(){const ms=listMaps().filter(m=>m.id!==M.id&&mapRefs(m,M.id));
   openSheet(shHead('Mapas que apontam para este')+(ms.length?ms.map(m=>`<div class="sr" data-pm="${m.id}"><span>${esc(m.name)}</span><span>${countAll(m.root)}</span></div>`).join(''):'<div class="note">Nenhum mapa aponta para este.</div>'),r=>{bindClose(r);onSheet(r,'[data-pm]',el=>followMap(el.dataset.pm))})}
@@ -1127,9 +1136,38 @@ function onSheet(root,sel,fn){root.querySelectorAll(sel).forEach(el=>el.addEvent
 function bindClose(root){onSheet(root,'[data-x=close]',()=>closeSheet())}
 /* ---------- lista de mapas ---------- */
 function thumbFor(m){try{const sc=buildScene(m,{ui:false,noImg:true});return sceneSVGDoc(sc,m,'100%','100%')}catch(e){return''}}
-function renderList(){const ms=listMaps(),el=$('#list');$('#l-sub').innerHTML=`<span class="syncdot ${SYN.state==='ok'?'ok':SYN.state==='er'?'er':''}"></span>${ms.length} ${ms.length===1?'mapa':'mapas'}`;
+/* v18: pastas. m.fd = nome da pasta (texto, no próprio mapa: sincroniza e vai no backup junto). Sem fd = "Sem pasta". A lista de pastas sai dos mapas. */
+const FDC=['#f2a03d','#4c8dff','#3bb273','#b38bff','#ff6b61','#18a5b5','#d95f9c','#e6c229'];
+const fdOf=m=>(m&&typeof m.fd==='string')?m.fd.trim():'';
+const fdCol=n=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))>>>0;return FDC[h%FDC.length]};
+const fdName=v=>String(v||'').replace(/\s+/g,' ').trim().slice(0,40);
+function folderList(){const o=new Map();listMaps().forEach(m=>{const f=fdOf(m);if(!f)return;if(!o.has(f))o.set(f,[]);o.get(f).push(m)});return [...o.entries()].sort((a,b)=>a[0].localeCompare(b[0],'pt-BR'))}
+const nMap=k=>k+(k===1?' mapa':' mapas');
+function cardHtml(m,meta){return `<div class="card" data-id="${m.id}"><div class="thumb" style="background:${themeOf(m).bg}">${thumbFor(m)}</div><button class="cm" data-more="${m.id}">${uiIcon('more',18)}</button><div class="cn"><b>${esc(m.name)}</b><small>${meta}</small></div></div>`}
+function tileHtml(n,arr){const bgs=arr.slice(0,3).map(m=>themeOf(m).bg);while(bgs.length<3)bgs.push('#232427');
+  return `<div class="card ft" data-fd="${esc(n)}"><div class="fth"><i class="fdot" style="background:${n?fdCol(n):'#85878d'}"></i>${bgs.map((b,i)=>`<i class="mini" style="left:${20+i*24}px;top:${22+i*8}px;background:${b}"></i>`).join('')}</div><div class="cn"><b>${esc(n||'Sem pasta')}</b><small>${nMap(arr.length)} · ${fdate(arr[0].up)}</small></div></div>`}
+function renderList(){const ms=listMaps(),el=$('#list'),fs=folderList(),dot=`<span class="syncdot ${SYN.state==='ok'?'ok':SYN.state==='er'?'er':''}"></span>`,inF=S.folder!=null;
+  $('#b-fback').hidden=!inF;$('#b-fmenu').hidden=!(inF&&S.folder);$('#b-set').hidden=inF;
+  if(inF){const nm=S.folder,list=ms.filter(m=>fdOf(m)===nm);$('#l-ttl').textContent=nm||'Sem pasta';$('#l-sub').innerHTML=dot+nMap(list.length);
+    el.innerHTML=list.length?`<div class="grid">${list.map(m=>cardHtml(m,`${countAll(m.root)} tópicos · ${fdate(m.up)}`)).join('')}</div>`:`<div class="empty">${nm?'Pasta vazia.<br>Toque em Novo mapa para criar o primeiro mapa desta pasta, ou mova um mapa para cá pelo menu dele.':'Todos os mapas estão em pastas.'}</div>`;return}
+  $('#l-ttl').textContent='Trama';$('#l-sub').innerHTML=dot+(fs.length?nMap(ms.length).replace(/^/,fs.length+(fs.length===1?' pasta · ':' pastas · ')):nMap(ms.length));
   if(!ms.length){el.innerHTML=`<div class="empty">Nenhum mapa ainda.<br>Toque em Novo mapa e escolha um modelo de estudo, brainstorming, consultório ou planejamento.</div>`;return}
-  el.innerHTML=`<div class="grid">${ms.map(m=>`<div class="card" data-id="${m.id}"><div class="thumb" style="background:${themeOf(m).bg}">${thumbFor(m)}</div><button class="cm" data-more="${m.id}">${uiIcon('more',18)}</button><div class="cn"><b>${esc(m.name)}</b><small>${countAll(m.root)} tópicos · ${fdate(m.up)}</small></div></div>`).join('')}</div>`}
+  const loose=ms.filter(m=>!fdOf(m));
+  const tiles=fs.map(f=>tileHtml(f[0],f[1])).join('')+(loose.length?tileHtml('',loose):'')+`<div class="card ft fnew" data-a="newfolder"><div class="fth">${uiIcon('plus',26)}</div><div class="cn"><b>Nova pasta</b><small>Agrupar mapas</small></div></div>`;
+  el.innerHTML=`<div class="lbl">Pastas</div><div class="grid">${tiles}</div><div class="lbl">Recentes</div><div class="grid">${ms.slice(0,4).map(m=>cardHtml(m,`${esc(fdOf(m)||'Sem pasta')} · ${fdate(m.up)}`)).join('')}</div>`}
+function openFolder(n){S.folder=n;$('#list').scrollTop=0;renderList()}
+function newFolder(cb){askText('Nova pasta','',v=>{const n=fdName(v);if(n)cb(n)},'Ex.: Vida, Estudo, Consultório')}
+function setFd(m,n){n=fdName(n);if(fdOf(m)===n)return false;if(n)m.fd=n;else delete m.fd;touch(m);return true}
+function openMoveSheet(id){const m=D.recs[id]&&D.recs[id].v;if(!m)return;const cur=fdOf(m),fs=folderList().map(f=>f[0]);if(S.folder&&!fs.includes(S.folder))fs.push(S.folder);
+  const cnt=n=>listMaps().filter(x=>fdOf(x)===n).length,row=(n,lab)=>`<div class="sr" data-mv="${esc(n)}"><span${n===cur?' style="font-weight:600"':''}>${esc(lab)}</span><span>${cnt(n)}${n===cur?' '+mkSvg('check',16,'#4c8dff'):''}</span></div>`;
+  openSheet(shHead('Mover para pasta','Cancelar')+`<div class="note">${esc(m.name)}</div>${row('','Sem pasta')}${fs.map(n=>row(n,n)).join('')}<div class="sr" data-mvn="1"><span>+ Nova pasta</span></div>`,r=>{bindClose(r);
+    const done=n=>{closeSheet(true);if(setFd(m,n)){renderList();toast('Movido para '+(fdName(n)||'Sem pasta'))}};
+    onSheet(r,'[data-mv]',el=>done(el.dataset.mv));onSheet(r,'[data-mvn]',()=>{closeSheet(true);newFolder(n=>done(n))})})}
+function openFolderMenu(){const nm=S.folder;if(!nm)return;
+  openSheet(shHead(nm)+`<div class="sr" data-f="ren"><span>Renomear pasta</span></div><div class="sr" data-f="un" style="color:#ff6b61"><span>Desfazer pasta</span></div><div class="note">Desfazer pasta não apaga mapas: eles voltam para Sem pasta.</div>`,r=>{bindClose(r);
+    onSheet(r,'[data-f]',el=>{const a=el.dataset.f,ms=listMaps().filter(m=>fdOf(m)===nm);closeSheet(true);
+      if(a==='ren')askText('Renomear pasta',nm,v=>{const n=fdName(v);if(!n||n===nm)return;ms.forEach(m=>setFd(m,n));S.folder=n;renderList();toast('Pasta renomeada')});
+      else if(a==='un'){if(ms.length&&!confirm('Desfazer a pasta "'+nm+'"? '+nMap(ms.length)+' voltam para Sem pasta.'))return;ms.forEach(m=>setFd(m,''));S.folder=null;renderList();toast('Pasta desfeita')}})})}
 function openMap(id){const r=D.recs[id];if(!r||!r.v)return;tabStash();M=r.v;const t=tabEnter(id),keep=t.un&&t.v===M;UN=keep?t.un:{st:[],rd:[]};S.sel=null;S.selRel=null;S.relFrom=null;S.q='';S.edit=null;showView('ed');renderTabs();draw();if(keep&&t.vw){VW.x=t.vw.x;VW.y=t.vw.y;VW.k=t.vw.k;applyVW()}else requestAnimationFrame(()=>{fitView()});if(typeof syncPull==='function')syncSoon()}
 function showView(v){S.view=v;if(v==='list')S.nav=[];$('#v-list').hidden=v!=='list';$('#v-ed').hidden=v!=='ed';if(v==='list'){tabsClean();renderList()}}
 function goHome(toList){if(S.edit)endEdit(true);closeSheet(true);flushPersist();tabStash();if(M)leaveGc(M);
@@ -1137,13 +1175,14 @@ function goHome(toList){if(S.edit)endEdit(true);closeSheet(true);flushPersist();
   M=null;SC=null;showView('list');if(typeof schedSync==='function')schedSync()}
 function openNewMap(){let fam='';const draw2=()=>{const list=TEMPLATES.filter(t=>!fam?true:(t.fam===fam||t.id==='blank'));return list.map(t=>{const m=mapFromTemplate(t);return `<div class="card" data-t="${t.id}"><div class="thumb" style="background:${TH(m.th).bg}">${thumbFor(m)}</div><div class="cn"><b>${esc(t.n)}</b><small>${esc(t.fam||'Começar do zero')}</small></div></div>`}).join('')};
   openSheet(shHead('Novo mapa')+`<div class="fams"><button class="opt on" data-f="">Todos</button>${FAMS.map(f=>`<button class="opt" data-f="${esc(f)}">${esc(f)}</button>`).join('')}</div><div class="tmpl" id="tl">${draw2()}</div>`,root=>{bindClose(root);
-    const bindT=()=>onSheet(root,'[data-t]',el=>{const t=TEMPLATES.find(x=>x.id===el.dataset.t),m=mapFromTemplate(t);addMap(m);closeSheet(true);openMap(m.id)});
+    const bindT=()=>onSheet(root,'[data-t]',el=>{const t=TEMPLATES.find(x=>x.id===el.dataset.t),m=mapFromTemplate(t);if(S.view==='list'&&S.folder)m.fd=S.folder;addMap(m);closeSheet(true);openMap(m.id)});
     bindT();onSheet(root,'[data-f]',el=>{fam=el.dataset.f;root.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b===el));$('#tl').innerHTML=draw2();bindT()})},{tall:true})}
 function openMapMenu(id){const m=D.recs[id]&&D.recs[id].v;if(!m)return;
-  openSheet(shHead(m.name)+`<div class="sr" data-m="open"><span>Abrir</span></div><div class="sr" data-m="ren"><span>Renomear</span></div><div class="sr" data-m="dup"><span>Duplicar</span></div><div class="sr" data-m="cpm"><span>Copiar mapa</span></div><div class="sr" data-m="pdf"><span>Compartilhar PDF</span></div><div class="sr" data-m="del" style="color:#ff6b61"><span>Excluir</span></div>`,root=>{bindClose(root);
+  openSheet(shHead(m.name)+`<div class="sr" data-m="open"><span>Abrir</span></div><div class="sr" data-m="ren"><span>Renomear</span></div><div class="sr" data-m="mv"><span>Mover para pasta</span><span>${esc(fdOf(m)||'Sem pasta')}</span></div><div class="sr" data-m="dup"><span>Duplicar</span></div><div class="sr" data-m="cpm"><span>Copiar mapa</span></div><div class="sr" data-m="pdf"><span>Compartilhar PDF</span></div><div class="sr" data-m="del" style="color:#ff6b61"><span>Excluir</span></div>`,root=>{bindClose(root);
     onSheet(root,'[data-m]',el=>{const a=el.dataset.m;closeSheet(true);
       if(a==='open')openMap(id);
       else if(a==='cpm')copyMapOf(m);
+      else if(a==='mv')openMoveSheet(id);
       else if(a==='ren')askText('Renomear mapa',m.name,v=>{m.name=v;touch(m);renderList()});
       else if(a==='dup'){const c=JSON.parse(JSON.stringify(m));c.id=uid();c.name=m.name+' (cópia)';c.cr=c.up=Date.now();const re=x=>{x.id=nid();(x.c||[]).forEach(re)};re(c.root);(c.fl||[]).forEach(re);c.rel=[];addMap(c);renderList();toast('Mapa duplicado')}
       else if(a==='pdf'){M=m;UN={st:[],rd:[]};openExport()}
@@ -1488,18 +1527,19 @@ async function buildPdfVec(m,mode){
 async function buildPdf(m,mode){try{return await buildPdfVec(m,mode)}catch(e){console.error('pdf vetorial falhou',e);return buildPdfRaster(m,mode)}}
 /* ---------- inicialização ---------- */
 function setIcons(){const set=(id,n,s)=>{const e=document.getElementById(id);if(e)e.innerHTML=uiIcon(n,s||22)};
-  set('b-set','gear');set('t-back','back');set('t-undo','undo');set('t-redo','redo');set('t-search','search');set('t-style','style');set('t-share','share');set('t-more','more');set('z-in','plus',20);set('z-out','minus',20);set('z-fit','fit',20);set('s-next','next',18);set('s-close','close',18);
+  set('b-set','gear');set('b-fback','back');set('b-fmenu','more');set('t-back','back');set('t-undo','undo');set('t-redo','redo');set('t-search','search');set('t-style','style');set('t-share','share');set('t-more','more');set('z-in','plus',20);set('z-out','minus',20);set('z-fit','fit',20);set('s-next','next',18);set('s-close','close',18);
   $('#b-new').innerHTML=uiIcon('plus',20,2.6)+'<span>Novo mapa</span>'}
 function openMore(){openSheet(shHead(M.name)+`<div class="sr" data-m="ren"><span>Renomear mapa</span></div><div class="sr" data-m="out"><span>Editar como texto</span></div><div class="sr" data-m="fit"><span>Ajustar à tela</span></div><div class="sr" data-m="dup"><span>Duplicar mapa</span></div><div class="sr" data-m="cpm"><span>Copiar este mapa</span></div><div class="sr" data-m="bl"><span>Mapas que apontam para este</span><span>${listMaps().filter(m=>m.id!==M.id&&mapRefs(m,M.id)).length}</span></div><div class="sr" data-m="list"><span>Ir para a lista de mapas</span></div>`,r=>{bindClose(r);
   onSheet(r,'[data-m]',el=>{const a=el.dataset.m;closeSheet(true);if(a==='ren')askText('Renomear mapa',M.name,v=>{pushUndo();M.name=v;touch(M);updateBars()});else if(a==='out')openOutline();else if(a==='cpm')copyMapOf(M);else if(a==='bl')openBacklinks();else if(a==='list')goHome(true);else if(a==='fit')fitView();else if(a==='dup'){const c=JSON.parse(JSON.stringify(M));c.id=uid();c.name=M.name+' (cópia)';c.cr=c.up=Date.now();const re=x=>{x.id=nid();(x.c||[]).forEach(re)};re(c.root);(c.fl||[]).forEach(re);c.rel=[];addMap(c);toast('Cópia criada na lista')}})})}
 function bindUI(){
   document.addEventListener('click',e=>{const t=e.target;
     const a=t.closest&&t.closest('[data-a]');if(a){const k=a.dataset.a;
-      if(k==='settings')openSettings();else if(k==='newmap')openNewMap();else if(k==='home')goHome();else if(k==='rename')askText('Renomear mapa',M.name,v=>{pushUndo();M.name=v;touch(M);updateBars()});
+      if(k==='settings')openSettings();else if(k==='fback')openFolder(null);else if(k==='fmenu')openFolderMenu();else if(k==='newfolder')newFolder(n=>openFolder(n));else if(k==='newmap')openNewMap();else if(k==='home')goHome();else if(k==='rename')askText('Renomear mapa',M.name,v=>{pushUndo();M.name=v;touch(M);updateBars()});
       else if(k==='undo')undo();else if(k==='redo')redo();else if(k==='search')openSearch();else if(k==='mstyle')openMapStyle();else if(k==='export')openExport();else if(k==='mtext')openMore();
       else if(k==='zin'||k==='zout'){const cv=$('#cv');zoomAt(k==='zin'?1.25:.8,cv.clientWidth/2,cv.clientHeight/2)}else if(k==='fit')fitView();else if(k==='snext')searchNext();else if(k==='sclose')closeSearch();return}
     const b=t.closest&&t.closest('[data-b]');if(b&&!b.classList.contains('off')){barAction(b.dataset.b);return}
     const mo=t.closest&&t.closest('[data-more]');if(mo){e.stopPropagation();openMapMenu(mo.dataset.more);return}
+    const fd=t.closest&&t.closest('#list [data-fd]');if(fd){openFolder(fd.dataset.fd);return}
     const c=t.closest&&t.closest('#list [data-id]');if(c)openMap(c.dataset.id)});
   $('#sq').addEventListener('input',e=>{S.q=e.target.value;S.qi=0;searchUpdate();if(S.hits&&S.hits.length){S.sel=S.hits[0];draw();centerOn(S.hits[0])}});
   $('#sq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchNext()}else if(e.key==='Escape')closeSearch()});
