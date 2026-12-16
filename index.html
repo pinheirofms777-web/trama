@@ -53,6 +53,47 @@ input,textarea{font:inherit}
 .fab{position:absolute;right:20px;bottom:calc(var(--sib,env(safe-area-inset-bottom)) + 20px);background:var(--txt);color:#111;font-weight:700;font-size:15px;padding:14px 20px;border-radius:26px;display:flex;gap:8px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .syncdot{width:8px;height:8px;border-radius:50%;background:var(--mut);display:inline-block;margin-right:6px}
 .syncdot.ok{background:var(--g)}.syncdot.er{background:var(--r)}
+
+/* v19: assuntos em fio */
+.hd h1{font-family:ui-serif,'New York','Iowan Old Style',Georgia,serif;font-weight:400;font-size:31px;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+.hd h1 .logo{display:inline-flex;color:var(--txt)}
+.hd .sub{font-size:11px;color:#6f7177;margin-top:2px;text-transform:none;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd{align-items:center;border-bottom:0}
+.ib.nb{background:none}
+#lsr{display:flex;gap:10px;align-items:center;padding:0 20px 8px}#lsr[hidden]{display:none}
+#lq{flex:1;background:var(--panel);border:1px solid #3a3b40;border-radius:12px;padding:10px 12px;color:var(--txt);font-size:16px;outline:0}
+#lsx{font-size:13px;color:var(--mut);padding:8px 2px}
+.fio{position:relative;padding:10px 0 4px}
+.fio::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--fc,#2c2d31);opacity:.45;border-radius:1px}
+.fn{position:relative;padding:0 0 28px 36px;--c:#4c8dff}
+.fnh{display:flex;align-items:baseline;gap:10px;width:100%;text-align:left}
+.kn{position:absolute;left:0;top:9px;width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px var(--bg),0 0 18px color-mix(in srgb,var(--c) 55%,transparent)}
+.kn.s{position:static;flex:none;width:12px;height:12px;margin-top:4px;box-shadow:0 0 10px color-mix(in srgb,var(--c) 50%,transparent)}
+.fnt{font-family:ui-serif,'New York','Iowan Old Style',Georgia,serif;font-size:28px;line-height:1.2;color:#f1f1f3;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fnw{font-size:10px;color:#6f7177;flex:none}
+.fnm{font-size:11px;color:var(--c);margin-top:3px}
+.fns{margin-top:9px;border-left:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);margin-left:1px}
+.fsr{display:flex;align-items:center;width:100%;height:34px;padding-left:16px;font-size:13.5px;color:#c9cbd0;position:relative;text-align:left}
+.fsr::before{content:'';position:absolute;left:0;top:50%;width:11px;height:1.5px;background:color-mix(in srgb,var(--c) 55%,transparent)}
+.fsr span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ar{color:#4a4b52;margin-left:8px}
+.fadd{display:block;margin:0 0 10px 36px;font-size:12px;color:#6f7177;padding:6px 0}
+.fadd.solo{margin:18px 0 0}
+.mdr{border:1px solid var(--line);border-radius:12px;margin:6px 0 0 36px}
+.mdh{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;font-size:12.5px;color:#a4a6ac}
+.mdh .ar{margin:0;transition:transform .15s;display:inline-block}.mdr.on .mdh .ar{transform:rotate(90deg)}
+.mdh .n{margin-left:auto;font-size:11px;color:var(--mut);background:#26272b;border-radius:6px;padding:2px 7px}
+.mdb{display:none;padding:0 12px 6px;border-top:1px solid var(--line)}.mdr.on .mdb{display:block}
+.mr{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #222327;cursor:pointer;position:relative}
+.mr:last-child{border-bottom:0}
+.mt{flex:none;width:52px;height:38px;border-radius:7px;overflow:hidden;border:1px solid var(--line)}.mt svg{width:100%;height:100%;display:block}
+.mi{flex:1;min-width:0}.mi b{display:block;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mi small{display:block;font-size:11px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mr .cm{position:static;background:none;color:var(--mut)}
+.mrl{margin-bottom:10px}
+.sres{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid #222327}
+.sres b{display:block;font-size:14px;font-weight:500}.sres small{display:block;font-size:11px;color:var(--mut);margin-top:3px}
+.lbl{margin-top:14px}
+.kd{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:9px;vertical-align:1px}
 /* editor */
 .tb{display:flex;align-items:center;gap:6px;padding:calc(var(--sit,env(safe-area-inset-top)) + 8px) 10px 8px;border-bottom:1px solid var(--line);background:var(--bg)}
 .tbt{flex:1;min-width:0;font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:8px 6px;cursor:pointer;text-align:left}
@@ -166,7 +207,8 @@ html.eed #dc{display:none!important}
 <body>
 <div id="app">
   <div id="v-list" class="view">
-    <div class="hd"><div class="hl"><button class="ib" data-a="fback" aria-label="Voltar às pastas" id="b-fback" hidden></button><div><div class="sub" id="l-sub"></div><h1 id="l-ttl">Trama</h1></div></div><div class="hb"><button class="ib" data-a="fmenu" aria-label="Opções da pasta" id="b-fmenu" hidden></button><button class="ib" data-a="settings" aria-label="Configurações" id="b-set"></button></div></div>
+    <div class="hd"><div class="hl"><button class="ib nb" data-a="fback" aria-label="Voltar" id="b-fback" hidden></button><div><h1 id="l-ttl">Trama</h1><div class="sub" id="l-sub"></div></div></div><div class="hb"><button class="ib nb" data-a="lsearch" aria-label="Buscar" id="b-lsrch"></button><button class="ib nb" data-a="fmenu" aria-label="Opções do assunto" id="b-fmenu" hidden></button><button class="ib nb" data-a="settings" aria-label="Configurações" id="b-set"></button></div></div>
+    <div id="lsr" hidden><input type="text" id="lq" placeholder="Buscar mapas, assuntos e tópicos" autocomplete="off" autocapitalize="off"><button data-a="lsclose" id="lsx">Fechar</button></div>
     <div id="list"></div>
     <button class="fab" data-a="newmap" id="b-new"></button>
   </div>
@@ -202,7 +244,7 @@ html.eed #dc{display:none!important}
 <input type="file" id="f-imp" accept="application/json,.json" hidden>
 <script>
 'use strict';
-const VER='v18';
+const VER='v19';
 const EQ=new URLSearchParams(location.search).get('embed'),EED=EQ==='edit',EMB=EQ!==null&&!EED;
 const FONT="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
 const FALL={sans:"-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif",serif:"Georgia,'Times New Roman',serif",mono:"Menlo,Consolas,'Courier New',monospace",hand:"'Marker Felt','Comic Sans MS',cursive"};
@@ -1138,38 +1180,81 @@ function bindClose(root){onSheet(root,'[data-x=close]',()=>closeSheet())}
 function thumbFor(m){try{const sc=buildScene(m,{ui:false,noImg:true});return sceneSVGDoc(sc,m,'100%','100%')}catch(e){return''}}
 /* v18: pastas. m.fd = nome da pasta (texto, no próprio mapa: sincroniza e vai no backup junto). Sem fd = "Sem pasta". A lista de pastas sai dos mapas. */
 const FDC=['#f2a03d','#4c8dff','#3bb273','#b38bff','#ff6b61','#18a5b5','#d95f9c','#e6c229'];
-const fdOf=m=>(m&&typeof m.fd==='string')?m.fd.trim():'';
+/* v19: assuntos em níveis. m.fd guarda o caminho "Estudos/Bioquímica/Hormônios" */
+const fdSeg=v=>String(v||'').replace(/\//g,'-').replace(/\s+/g,' ').trim().slice(0,40);
+const fdNorm=p=>String(p||'').split('/').map(fdSeg).filter(Boolean).slice(0,8).join('/');
+const fdOf=m=>(m&&typeof m.fd==='string')?fdNorm(m.fd):'';
+const fdName=fdSeg;
 const fdCol=n=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))>>>0;return FDC[h%FDC.length]};
-const fdName=v=>String(v||'').replace(/\s+/g,' ').trim().slice(0,40);
-function folderList(){const o=new Map();listMaps().forEach(m=>{const f=fdOf(m);if(!f)return;if(!o.has(f))o.set(f,[]);o.get(f).push(m)});return [...o.entries()].sort((a,b)=>a[0].localeCompare(b[0],'pt-BR'))}
+const fdLeaf=p=>p?p.slice(p.lastIndexOf('/')+1):'';
+const fdPar=p=>p&&p.includes('/')?p.slice(0,p.lastIndexOf('/')):'';
+const fdIn=(f,p)=>!p||f===p||f.startsWith(p+'/');
+const fdJoin=(a,b)=>a?a+'/'+b:b;
+let FDX=[];/* assuntos vazios: só neste aparelho, até receberem um mapa */
+function fdxSave(){IDB.set('fdx',FDX).catch(()=>{})}
+function fdAll(){const s=new Set();const add=p=>{const g=p.split('/');for(let i=1;i<=g.length;i++)s.add(g.slice(0,i).join('/'))};listMaps().forEach(m=>{const f=fdOf(m);if(f)add(f)});FDX.forEach(p=>{p=fdNorm(p);if(p)add(p)});return s}
+function fdKids(p,all){all=all||fdAll();const d=p?p.split('/').length+1:1;return [...all].filter(x=>x.split('/').length===d&&fdIn(x,p)&&x!==p).sort((a,b)=>fdLeaf(a).localeCompare(fdLeaf(b),'pt-BR'))}
+function fdMaps(p,deep){return listMaps().filter(m=>{const f=fdOf(m);return deep?(p?fdIn(f,p):true):f===(p||'')})}
 const nMap=k=>k+(k===1?' mapa':' mapas');
-function cardHtml(m,meta){return `<div class="card" data-id="${m.id}"><div class="thumb" style="background:${themeOf(m).bg}">${thumbFor(m)}</div><button class="cm" data-more="${m.id}">${uiIcon('more',18)}</button><div class="cn"><b>${esc(m.name)}</b><small>${meta}</small></div></div>`}
-function tileHtml(n,arr){const bgs=arr.slice(0,3).map(m=>themeOf(m).bg);while(bgs.length<3)bgs.push('#232427');
-  return `<div class="card ft" data-fd="${esc(n)}"><div class="fth"><i class="fdot" style="background:${n?fdCol(n):'#85878d'}"></i>${bgs.map((b,i)=>`<i class="mini" style="left:${20+i*24}px;top:${22+i*8}px;background:${b}"></i>`).join('')}</div><div class="cn"><b>${esc(n||'Sem pasta')}</b><small>${nMap(arr.length)} · ${fdate(arr[0].up)}</small></div></div>`}
-function renderList(){const ms=listMaps(),el=$('#list'),fs=folderList(),dot=`<span class="syncdot ${SYN.state==='ok'?'ok':SYN.state==='er'?'er':''}"></span>`,inF=S.folder!=null;
-  $('#b-fback').hidden=!inF;$('#b-fmenu').hidden=!(inF&&S.folder);$('#b-set').hidden=inF;
-  if(inF){const nm=S.folder,list=ms.filter(m=>fdOf(m)===nm);$('#l-ttl').textContent=nm||'Sem pasta';$('#l-sub').innerHTML=dot+nMap(list.length);
-    el.innerHTML=list.length?`<div class="grid">${list.map(m=>cardHtml(m,`${countAll(m.root)} tópicos · ${fdate(m.up)}`)).join('')}</div>`:`<div class="empty">${nm?'Pasta vazia.<br>Toque em Novo mapa para criar o primeiro mapa desta pasta, ou mova um mapa para cá pelo menu dele.':'Todos os mapas estão em pastas.'}</div>`;return}
-  $('#l-ttl').textContent='Trama';$('#l-sub').innerHTML=dot+(fs.length?nMap(ms.length).replace(/^/,fs.length+(fs.length===1?' pasta · ':' pastas · ')):nMap(ms.length));
-  if(!ms.length){el.innerHTML=`<div class="empty">Nenhum mapa ainda.<br>Toque em Novo mapa e escolha um modelo de estudo, brainstorming, consultório ou planejamento.</div>`;return}
-  const loose=ms.filter(m=>!fdOf(m));
-  const tiles=fs.map(f=>tileHtml(f[0],f[1])).join('')+(loose.length?tileHtml('',loose):'')+`<div class="card ft fnew" data-a="newfolder"><div class="fth">${uiIcon('plus',26)}</div><div class="cn"><b>Nova pasta</b><small>Agrupar mapas</small></div></div>`;
-  el.innerHTML=`<div class="lbl">Pastas</div><div class="grid">${tiles}</div><div class="lbl">Recentes</div><div class="grid">${ms.slice(0,4).map(m=>cardHtml(m,`${esc(fdOf(m)||'Sem pasta')} · ${fdate(m.up)}`)).join('')}</div>`}
-function openFolder(n){S.folder=n;$('#list').scrollTop=0;renderList()}
-function newFolder(cb){askText('Nova pasta','',v=>{const n=fdName(v);if(n)cb(n)},'Ex.: Vida, Estudo, Consultório')}
-function setFd(m,n){n=fdName(n);if(fdOf(m)===n)return false;if(n)m.fd=n;else delete m.fd;touch(m);return true}
-function openMoveSheet(id){const m=D.recs[id]&&D.recs[id].v;if(!m)return;const cur=fdOf(m),fs=folderList().map(f=>f[0]);if(S.folder&&!fs.includes(S.folder))fs.push(S.folder);
-  const cnt=n=>listMaps().filter(x=>fdOf(x)===n).length,row=(n,lab)=>`<div class="sr" data-mv="${esc(n)}"><span${n===cur?' style="font-weight:600"':''}>${esc(lab)}</span><span>${cnt(n)}${n===cur?' '+mkSvg('check',16,'#4c8dff'):''}</span></div>`;
-  openSheet(shHead('Mover para pasta','Cancelar')+`<div class="note">${esc(m.name)}</div>${row('','Sem pasta')}${fs.map(n=>row(n,n)).join('')}<div class="sr" data-mvn="1"><span>+ Nova pasta</span></div>`,r=>{bindClose(r);
-    const done=n=>{closeSheet(true);if(setFd(m,n)){renderList();toast('Movido para '+(fdName(n)||'Sem pasta'))}};
-    onSheet(r,'[data-mv]',el=>done(el.dataset.mv));onSheet(r,'[data-mvn]',()=>{closeSheet(true);newFolder(n=>done(n))})})}
-function openFolderMenu(){const nm=S.folder;if(!nm)return;
-  openSheet(shHead(nm)+`<div class="sr" data-f="ren"><span>Renomear pasta</span></div><div class="sr" data-f="un" style="color:#ff6b61"><span>Desfazer pasta</span></div><div class="note">Desfazer pasta não apaga mapas: eles voltam para Sem pasta.</div>`,r=>{bindClose(r);
-    onSheet(r,'[data-f]',el=>{const a=el.dataset.f,ms=listMaps().filter(m=>fdOf(m)===nm);closeSheet(true);
-      if(a==='ren')askText('Renomear pasta',nm,v=>{const n=fdName(v);if(!n||n===nm)return;ms.forEach(m=>setFd(m,n));S.folder=n;renderList();toast('Pasta renomeada')});
-      else if(a==='un'){if(ms.length&&!confirm('Desfazer a pasta "'+nm+'"? '+nMap(ms.length)+' voltam para Sem pasta.'))return;ms.forEach(m=>setFd(m,''));S.folder=null;renderList();toast('Pasta desfeita')}})})}
+const nSub=k=>k+(k===1?' assunto':' assuntos');
+function fdMeta(p,all){const k=fdKids(p,all).length,n=fdMaps(p,true).length;return (k?nSub(k)+' · ':'')+nMap(n)}
+function setFd(m,p){p=fdNorm(p);if(fdOf(m)===p)return false;if(p)m.fd=p;else delete m.fd;touch(m);if(p){FDX=FDX.filter(x=>!fdIn(p,x));fdxSave()}return true}
+function folderList(){const o=new Map();listMaps().forEach(m=>{const f=fdOf(m);if(!f)return;if(!o.has(f))o.set(f,[]);o.get(f).push(m)});return [...o.entries()].sort((a,b)=>a[0].localeCompare(b[0],'pt-BR'))}
+const SERIF="ui-serif,'New York','Iowan Old Style',Georgia,serif";
+function mapRow(m,p){return `<div class="mr" data-id="${m.id}"><div class="mt" style="background:${themeOf(m).bg}">${thumbFor(m)}</div><div class="mi"><b>${esc(m.name)}</b><small>${p!=null?esc(p||'Trama')+' · ':''}${countAll(m.root)} tópicos · ${fdShort(m.up)}</small></div><button class="cm" data-more="${m.id}">${uiIcon('more',18)}</button></div>`}
+function fioNode(p,all,big){const c=fdCol(p),kids=fdKids(p,all),ms=fdMaps(p,true),last=ms[0];
+  return `<div class="fn" style="--c:${c}"><button class="fnh" data-fd="${esc(p)}"><i class="kn"></i><span class="fnt">${esc(fdLeaf(p))}</span><span class="fnw">${last?fdShort(last.up):''}</span></button><div class="fnm">${fdMeta(p,all)}</div>${kids.length?`<div class="fns">${kids.map(k=>`<button class="fsr" data-fd="${esc(k)}"><span>${esc(fdLeaf(k))}</span><span class="ar">›</span></button>`).join('')}</div>`:''}</div>`}
+const MDR={get on(){try{return localStorage.getItem('trama-mdr')==='1'}catch(e){return false}},set on(v){try{localStorage.setItem('trama-mdr',v?'1':'0')}catch(e){}}};
+function levelHtml(p,all){const kids=fdKids(p,all),here=fdMaps(p,false);let h='';
+  if(kids.length)h+=`<div class="fio">${kids.map(k=>fioNode(k,all)).join('')}<button class="fadd" data-a="newfd">+ ${p?'novo subassunto':'novo assunto'}</button></div>`;
+  if(here.length){if(kids.length)h+=`<div class="mdr${MDR.on?' on':''}"><button class="mdh" data-a="mdr"><span class="ar">›</span><span>Mapas neste nível</span><span class="n">${here.length}</span></button><div class="mdb">${here.map(m=>mapRow(m)).join('')}</div></div>`;
+    else h+=`<div class="lbl">${nMap(here.length)}</div><div class="mrl">${here.map(m=>mapRow(m)).join('')}</div>`}
+  if(!kids.length)h+=`<button class="fadd solo" data-a="newfd">+ ${p?'subassunto':'novo assunto'}</button>`;
+  return h}
+function fdShort(t){if(!t)return'';const d=new Date(t),n=new Date(),k=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);return k<=0?'hoje':k===1?'ontem':d.getDate()+' '+MO[d.getMonth()]+(d.getFullYear()!==n.getFullYear()?' '+d.getFullYear():'')}
+const WD=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],MO=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+function fdxPrune(){if(!FDX.length)return;const fs=listMaps().map(fdOf).filter(Boolean),n=FDX.filter(x=>!fs.some(f=>fdIn(f,x)));if(n.length!==FDX.length){FDX=n;fdxSave()}}
+function renderList(){fdxPrune();const ms=listMaps(),el=$('#list'),all=fdAll(),dot=`<span class="syncdot ${SYN.state==='ok'?'ok':SYN.state==='er'?'er':''}"></span>`;
+  if(S.folder&&!all.has(S.folder))S.folder=null;const p=S.folder||'',inF=!!p;
+  $('#b-fback').hidden=!inF;$('#b-fmenu').hidden=!inF;$('#b-set').hidden=inF;
+  const lr=$('#lsr');lr.hidden=!S.lsr;
+  if(inF){$('#l-ttl').textContent=fdLeaf(p);$('#l-sub').innerHTML=dot+esc(['Trama',...p.split('/')].join(' › '))+' · '+nMap(fdMaps(p,true).length)}
+  else{const d=new Date();$('#l-ttl').innerHTML=`<span class="logo">${LOGO}</span>Trama`;$('#l-sub').innerHTML=dot+WD[d.getDay()]+', '+d.getDate()+' '+MO[d.getMonth()]+' · '+nMap(ms.length)}
+  document.documentElement.style.setProperty('--fc',inF?fdCol(p):'#2c2d31');
+  if(S.lsr&&S.lq){el.innerHTML=searchHtml(S.lq,all);return}
+  if(!ms.length&&!all.size){el.innerHTML=`<div class="empty">Nenhum mapa ainda.<br>Toque em Novo mapa e escolha um modelo de estudo, brainstorming, consultório ou planejamento.<br><br><button class="fadd" data-a="newfd">+ criar um assunto</button></div>`;return}
+  el.innerHTML=levelHtml(p,all)}
+const LOGO='<svg width="24" height="24" viewBox="0 0 26 26" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M3 9C9 9 9 17 13 17S17 9 23 9" stroke="currentColor" stroke-width="2"/><path d="M3 17C9 17 9 9 13 9S17 17 23 17" stroke="currentColor" stroke-width="2" opacity=".45"/></svg>';
+function searchHtml(q,all){const n=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),k=n(q);let h='';
+  const fs=[...all].filter(p=>n(fdLeaf(p)).includes(k)).sort((a,b)=>a.localeCompare(b,'pt-BR')).slice(0,20);
+  const ms=listMaps().filter(m=>n(m.name).includes(k)).slice(0,30);
+  const tp=[];for(const m of listMaps()){const walk=x=>{if(tp.length>=30)return;if(x!==m.root&&n(x.t).includes(k))tp.push([m,x]);(x.c||[]).forEach(walk)};walk(m.root);(m.fl||[]).forEach(walk);if(tp.length>=30)break}
+  if(fs.length)h+=`<div class="lbl">Assuntos</div>`+fs.map(p=>`<button class="sres" data-fd="${esc(p)}" style="--c:${fdCol(p)}"><i class="kn s"></i><span><b>${esc(fdLeaf(p))}</b><small>${esc(['Trama',...p.split('/')].join(' › '))}</small></span></button>`).join('');
+  if(ms.length)h+=`<div class="lbl">Mapas</div><div class="mrl">${ms.map(m=>mapRow(m,fdOf(m))).join('')}</div>`;
+  if(tp.length)h+=`<div class="lbl">Tópicos</div>`+tp.map(([m,x])=>`<button class="sres" data-tp="${m.id}" data-nd="${x.id}"><i class="kn s" style="--c:#85878d"></i><span><b>${esc(String(x.t).slice(0,80))}</b><small>em ${esc(m.name)}</small></span></button>`).join('');
+  return h||`<div class="empty">Nada encontrado para "${esc(q)}".</div>`}
+function openFolder(p){S.folder=p?fdNorm(p):null;S.lsr=false;S.lq='';$('#lq').value='';$('#list').scrollTop=0;renderList()}
+function newFolder(cb,base){askText(base?'Novo subassunto em '+fdLeaf(base):'Novo assunto','',v=>{const n=fdSeg(v);if(!n)return;const p=fdJoin(base||'',n);if(!fdAll().has(p)){FDX.push(p);fdxSave()}cb(p)},'Ex.: Bioquímica, Fisiologia, Consultório')}
+function fdRepath(from,to){/* troca o prefixo de mapas e assuntos vazios */
+  listMaps().forEach(m=>{const f=fdOf(m);if(fdIn(f,from)&&f)setFd(m,to+f.slice(from.length))});
+  FDX=FDX.map(x=>fdIn(x,from)?fdNorm(to+x.slice(from.length)):x).filter(Boolean);fdxSave()}
+function fdTree(all,skip){return [...all].filter(p=>!skip||!fdIn(p,skip)).sort((a,b)=>a.localeCompare(b,'pt-BR'))}
+function treeRows(list,attr,cur){return list.map(p=>{const d=p.split('/').length-1;return `<div class="sr" ${attr}="${esc(p)}"><span style="padding-left:${d*16}px${p===cur?';font-weight:600':''}"><i class="kd" style="background:${fdCol(p)}"></i>${esc(fdLeaf(p))}</span><span>${fdMaps(p,false).length||''}${p===cur?' '+mkSvg('check',16,'#4c8dff'):''}</span></div>`}).join('')}
+function openMoveSheet(id){const m=D.recs[id]&&D.recs[id].v;if(!m)return;const cur=fdOf(m),all=fdAll();
+  openSheet(shHead('Mover para assunto','Cancelar')+`<div class="note">${esc(m.name)}</div><div class="sr" data-mv=""><span${!cur?' style="font-weight:600"':''}>Trama (sem assunto)</span><span>${fdMaps('',false).length}${!cur?' '+mkSvg('check',16,'#4c8dff'):''}</span></div>${treeRows(fdTree(all),'data-mv',cur)}<div class="sr" data-mvn="1"><span>+ Novo assunto${S.folder?' em '+esc(fdLeaf(S.folder)):''}</span></div>`,r=>{bindClose(r);
+    const done=n=>{closeSheet(true);if(setFd(m,n)){renderList();toast('Movido para '+(fdLeaf(n)||'Trama'))}};
+    onSheet(r,'[data-mv]',el=>done(el.dataset.mv));onSheet(r,'[data-mvn]',()=>{closeSheet(true);newFolder(n=>done(n),S.folder||'')})},{tall:true})}
+function openFolderMenu(){const p=S.folder;if(!p)return;const all=fdAll(),nm=fdLeaf(p);
+  openSheet(shHead(nm)+`<div class="note">${esc(['Trama',...p.split('/')].join(' › '))} · ${fdMeta(p,all)}</div><div class="sr" data-f="sub"><span>Novo subassunto</span><span>dentro de ${esc(nm)}</span></div><div class="sr" data-f="ren"><span>Renomear</span></div><div class="sr" data-f="mv"><span>Mover para…</span><span>${esc(fdLeaf(fdPar(p))||'Trama')}</span></div><div class="sr" data-f="un" style="color:#ff6b61"><span>Desfazer assunto</span><span>tudo sobe um nível</span></div><div class="note">Desfazer não apaga mapas: eles e os subassuntos sobem para ${esc(fdLeaf(fdPar(p))||'o topo')}.</div>`,r=>{bindClose(r);
+    onSheet(r,'[data-f]',el=>{const a=el.dataset.f;closeSheet(true);
+      if(a==='sub')newFolder(n=>openFolder(n),p);
+      else if(a==='ren')askText('Renomear assunto',nm,v=>{const n=fdSeg(v);if(!n||n===nm)return;const to=fdJoin(fdPar(p),n);fdRepath(p,to);S.folder=to;renderList();toast('Assunto renomeado')});
+      else if(a==='mv'){const dests=fdTree(fdAll(),p);openSheet(shHead('Mover '+nm+' para','Cancelar')+`<div class="sr" data-to=""><span>Trama (topo)</span></div>${treeRows(dests,'data-to',fdPar(p))}`,r2=>{bindClose(r2);onSheet(r2,'[data-to]',e2=>{const d=e2.dataset.to;closeSheet(true);if(d===fdPar(p))return;const to=fdJoin(d,nm);fdRepath(p,to);S.folder=to;renderList();toast('Movido para '+(fdLeaf(d)||'Trama'))})},{tall:true})}
+      else if(a==='un'){const k=fdMaps(p,true).length;if(k&&!confirm('Desfazer "'+nm+'"? '+nMap(k)+' e os subassuntos sobem um nível.'))return;const par=fdPar(p);
+        listMaps().forEach(m=>{const f=fdOf(m);if(f===p)setFd(m,par);else if(fdIn(f,p))setFd(m,fdJoin(par,f.slice(p.length+1)))});
+        FDX=FDX.filter(x=>x!==p).map(x=>fdIn(x,p)?fdJoin(par,x.slice(p.length+1)):x);fdxSave();S.folder=par||null;renderList();toast('Assunto desfeito')}})})}
 function openMap(id){const r=D.recs[id];if(!r||!r.v)return;tabStash();M=r.v;const t=tabEnter(id),keep=t.un&&t.v===M;UN=keep?t.un:{st:[],rd:[]};S.sel=null;S.selRel=null;S.relFrom=null;S.q='';S.edit=null;showView('ed');renderTabs();draw();if(keep&&t.vw){VW.x=t.vw.x;VW.y=t.vw.y;VW.k=t.vw.k;applyVW()}else requestAnimationFrame(()=>{fitView()});if(typeof syncPull==='function')syncSoon()}
-function showView(v){S.view=v;if(v==='list')S.nav=[];$('#v-list').hidden=v!=='list';$('#v-ed').hidden=v!=='ed';if(v==='list'){tabsClean();renderList()}}
+function showView(v){S.view=v;if(v==='ed'&&S.lsr){S.lsr=false;S.lq='';$('#lq').value=''}if(v==='list')S.nav=[];$('#v-list').hidden=v!=='list';$('#v-ed').hidden=v!=='ed';if(v==='list'){tabsClean();renderList()}}
 function goHome(toList){if(S.edit)endEdit(true);closeSheet(true);flushPersist();tabStash();if(M)leaveGc(M);
   if(!toList)while(S.nav.length){const p=S.nav.pop();if(D.recs[p]&&D.recs[p].v){M=null;SC=null;openMap(p);return}}
   M=null;SC=null;showView('list');if(typeof schedSync==='function')schedSync()}
@@ -1178,7 +1263,7 @@ function openNewMap(){let fam='';const draw2=()=>{const list=TEMPLATES.filter(t=
     const bindT=()=>onSheet(root,'[data-t]',el=>{const t=TEMPLATES.find(x=>x.id===el.dataset.t),m=mapFromTemplate(t);if(S.view==='list'&&S.folder)m.fd=S.folder;addMap(m);closeSheet(true);openMap(m.id)});
     bindT();onSheet(root,'[data-f]',el=>{fam=el.dataset.f;root.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b===el));$('#tl').innerHTML=draw2();bindT()})},{tall:true})}
 function openMapMenu(id){const m=D.recs[id]&&D.recs[id].v;if(!m)return;
-  openSheet(shHead(m.name)+`<div class="sr" data-m="open"><span>Abrir</span></div><div class="sr" data-m="ren"><span>Renomear</span></div><div class="sr" data-m="mv"><span>Mover para pasta</span><span>${esc(fdOf(m)||'Sem pasta')}</span></div><div class="sr" data-m="dup"><span>Duplicar</span></div><div class="sr" data-m="cpm"><span>Copiar mapa</span></div><div class="sr" data-m="pdf"><span>Compartilhar PDF</span></div><div class="sr" data-m="del" style="color:#ff6b61"><span>Excluir</span></div>`,root=>{bindClose(root);
+  openSheet(shHead(m.name)+`<div class="sr" data-m="open"><span>Abrir</span></div><div class="sr" data-m="ren"><span>Renomear</span></div><div class="sr" data-m="mv"><span>Mover para assunto</span><span>${esc(fdLeaf(fdOf(m))||'Trama')}</span></div><div class="sr" data-m="dup"><span>Duplicar</span></div><div class="sr" data-m="cpm"><span>Copiar mapa</span></div><div class="sr" data-m="pdf"><span>Compartilhar PDF</span></div><div class="sr" data-m="del" style="color:#ff6b61"><span>Excluir</span></div>`,root=>{bindClose(root);
     onSheet(root,'[data-m]',el=>{const a=el.dataset.m;closeSheet(true);
       if(a==='open')openMap(id);
       else if(a==='cpm')copyMapOf(m);
@@ -1527,20 +1612,23 @@ async function buildPdfVec(m,mode){
 async function buildPdf(m,mode){try{return await buildPdfVec(m,mode)}catch(e){console.error('pdf vetorial falhou',e);return buildPdfRaster(m,mode)}}
 /* ---------- inicialização ---------- */
 function setIcons(){const set=(id,n,s)=>{const e=document.getElementById(id);if(e)e.innerHTML=uiIcon(n,s||22)};
-  set('b-set','gear');set('b-fback','back');set('b-fmenu','more');set('t-back','back');set('t-undo','undo');set('t-redo','redo');set('t-search','search');set('t-style','style');set('t-share','share');set('t-more','more');set('z-in','plus',20);set('z-out','minus',20);set('z-fit','fit',20);set('s-next','next',18);set('s-close','close',18);
+  set('b-set','gear');set('b-lsrch','search');set('b-fback','back');set('b-fmenu','more');set('t-back','back');set('t-undo','undo');set('t-redo','redo');set('t-search','search');set('t-style','style');set('t-share','share');set('t-more','more');set('z-in','plus',20);set('z-out','minus',20);set('z-fit','fit',20);set('s-next','next',18);set('s-close','close',18);
   $('#b-new').innerHTML=uiIcon('plus',20,2.6)+'<span>Novo mapa</span>'}
 function openMore(){openSheet(shHead(M.name)+`<div class="sr" data-m="ren"><span>Renomear mapa</span></div><div class="sr" data-m="out"><span>Editar como texto</span></div><div class="sr" data-m="fit"><span>Ajustar à tela</span></div><div class="sr" data-m="dup"><span>Duplicar mapa</span></div><div class="sr" data-m="cpm"><span>Copiar este mapa</span></div><div class="sr" data-m="bl"><span>Mapas que apontam para este</span><span>${listMaps().filter(m=>m.id!==M.id&&mapRefs(m,M.id)).length}</span></div><div class="sr" data-m="list"><span>Ir para a lista de mapas</span></div>`,r=>{bindClose(r);
   onSheet(r,'[data-m]',el=>{const a=el.dataset.m;closeSheet(true);if(a==='ren')askText('Renomear mapa',M.name,v=>{pushUndo();M.name=v;touch(M);updateBars()});else if(a==='out')openOutline();else if(a==='cpm')copyMapOf(M);else if(a==='bl')openBacklinks();else if(a==='list')goHome(true);else if(a==='fit')fitView();else if(a==='dup'){const c=JSON.parse(JSON.stringify(M));c.id=uid();c.name=M.name+' (cópia)';c.cr=c.up=Date.now();const re=x=>{x.id=nid();(x.c||[]).forEach(re)};re(c.root);(c.fl||[]).forEach(re);c.rel=[];addMap(c);toast('Cópia criada na lista')}})})}
 function bindUI(){
   document.addEventListener('click',e=>{const t=e.target;
     const a=t.closest&&t.closest('[data-a]');if(a){const k=a.dataset.a;
-      if(k==='settings')openSettings();else if(k==='fback')openFolder(null);else if(k==='fmenu')openFolderMenu();else if(k==='newfolder')newFolder(n=>openFolder(n));else if(k==='newmap')openNewMap();else if(k==='home')goHome();else if(k==='rename')askText('Renomear mapa',M.name,v=>{pushUndo();M.name=v;touch(M);updateBars()});
+      if(k==='settings')openSettings();else if(k==='fback')openFolder(fdPar(S.folder||'')||null);else if(k==='fmenu')openFolderMenu();else if(k==='newfolder'||k==='newfd')newFolder(n=>openFolder(n),S.folder||'');else if(k==='mdr'){MDR.on=!MDR.on;a.parentElement.classList.toggle('on',MDR.on)}else if(k==='lsearch'){S.lsr=!S.lsr;if(!S.lsr){S.lq='';$('#lq').value=''}renderList();if(S.lsr)setTimeout(()=>$('#lq').focus(),30)}else if(k==='lsclose'){S.lsr=false;S.lq='';$('#lq').value='';renderList()}else if(k==='newmap')openNewMap();else if(k==='home')goHome();else if(k==='rename')askText('Renomear mapa',M.name,v=>{pushUndo();M.name=v;touch(M);updateBars()});
       else if(k==='undo')undo();else if(k==='redo')redo();else if(k==='search')openSearch();else if(k==='mstyle')openMapStyle();else if(k==='export')openExport();else if(k==='mtext')openMore();
       else if(k==='zin'||k==='zout'){const cv=$('#cv');zoomAt(k==='zin'?1.25:.8,cv.clientWidth/2,cv.clientHeight/2)}else if(k==='fit')fitView();else if(k==='snext')searchNext();else if(k==='sclose')closeSearch();return}
     const b=t.closest&&t.closest('[data-b]');if(b&&!b.classList.contains('off')){barAction(b.dataset.b);return}
     const mo=t.closest&&t.closest('[data-more]');if(mo){e.stopPropagation();openMapMenu(mo.dataset.more);return}
     const fd=t.closest&&t.closest('#list [data-fd]');if(fd){openFolder(fd.dataset.fd);return}
+    const tp=t.closest&&t.closest('#list [data-tp]');if(tp){const nd=tp.dataset.nd;openMap(tp.dataset.tp);setTimeout(()=>{if(M&&findNode(nd)){S.sel=nd;draw();centerOn(nd)}},160);return}
     const c=t.closest&&t.closest('#list [data-id]');if(c)openMap(c.dataset.id)});
+  $('#lq').addEventListener('input',e=>{S.lq=e.target.value.trim();renderList()});
+  $('#lq').addEventListener('keydown',e=>{if(e.key==='Escape'){S.lsr=false;S.lq='';e.target.value='';renderList()}});
   $('#sq').addEventListener('input',e=>{S.q=e.target.value;S.qi=0;searchUpdate();if(S.hits&&S.hits.length){S.sel=S.hits[0];draw();centerOn(S.hits[0])}});
   $('#sq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchNext()}else if(e.key==='Escape')closeSearch()});
   const tbs=$('#tabs');tbs.addEventListener('click',e=>{const x=e.target.closest('[data-tabx]');if(x){e.stopPropagation();closeTab(x.dataset.tabx);return}const t=e.target.closest('[data-tab]');if(t)switchTab(t.dataset.tab)});
@@ -1550,7 +1638,7 @@ function bindUI(){
   window.addEventListener('pagehide',()=>{flushPersist()});window.addEventListener('online',()=>{if(CFG)syncSoon()})}
 async function boot(){setIcons();
   if(EMB){embBoot();return}
-  try{const rows=await IDB.all('m:');rows.forEach(([k,v])=>{if(v&&typeof v==='object')D.recs[k.slice(2)]=v});CFG=(await IDB.get('cfg'))||null;CLIP=(await IDB.get('clip'))||null;const tb=await IDB.get('tabs');if(tb&&tb.ids){TABS=tb.ids.filter(i=>D.recs[i]&&D.recs[i].v).map(i=>({id:i}));TABACT=tb.act}}catch(e){}
+  try{const rows=await IDB.all('m:');rows.forEach(([k,v])=>{if(v&&typeof v==='object')D.recs[k.slice(2)]=v});CFG=(await IDB.get('cfg'))||null;CLIP=(await IDB.get('clip'))||null;FDX=((await IDB.get('fdx'))||[]).filter(x=>typeof x==='string');const tb=await IDB.get('tabs');if(tb&&tb.ids){TABS=tb.ids.filter(i=>D.recs[i]&&D.recs[i].v).map(i=>({id:i}));TABACT=tb.act}}catch(e){}
   bindEditor();bindGestures();bindKeys();bindUI();bindImagePicker();bindPdfPicker();bindImport();showView('list');
   if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
   if(EED){eedBoot();return}
