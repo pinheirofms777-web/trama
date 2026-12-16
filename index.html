@@ -243,6 +243,22 @@ input[type=range]{width:100%;margin:12px 0}
 .wm.shp{flex-wrap:wrap}
 .wm.shp .opt{flex:1 0 22%;height:auto;min-height:44px;flex-direction:column;gap:2px;padding:4px 2px;font-size:11px}
 .wm.shp .opt svg{display:block}
+#hmv{position:relative;flex:1;min-height:0;overflow:hidden}
+body.wide #hmv{margin-left:300px}
+#hmv #cv{position:absolute;inset:0}
+#hmv .zc{right:auto;left:10px;bottom:calc(var(--sib,env(safe-area-inset-bottom)) + 44px)}
+#hmv .zp{bottom:calc(var(--sib,env(safe-area-inset-bottom)) + 12px)}
+#hmp{position:absolute;left:10px;right:10px;top:8px;z-index:6;background:#1d1e21;border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#hmp .ht{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+#hmp .ht b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hmp .ht button{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;color:var(--mut)}
+#hmp .hs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#hmp .hs button{width:32px;height:32px;border-radius:50%;border:2px solid transparent}
+#hmp .hs button.on{border-color:#fff}
+#hmp .hs .df{width:auto;border-radius:16px;padding:0 10px;font-size:12px;color:var(--mut);border:1px solid var(--line)}
+#hmp .ha{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#hmp .ha button{font-size:13px;padding:8px 12px;border-radius:10px;background:#2a2b30}
+#hmp .nt{font-size:12px;color:var(--mut);margin-top:4px}
 html.emb #v-ed .tb,html.emb #tabs,html.emb #bar,html.emb #v-list,html.emb .zc{display:none!important}
 html.emb #v-ed{height:100%}
 .emn{position:absolute;left:12px;right:12px;bottom:14px;max-height:55%;overflow:auto;background:#2d2e32;color:#fff;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.45;white-space:pre-wrap;z-index:9}
@@ -258,6 +274,7 @@ html.eed #dc{display:none!important}
     <div id="lsr" hidden><input type="text" id="lq" placeholder="Buscar mapas, assuntos e tópicos" autocomplete="off" autocapitalize="off"><button data-a="lsclose" id="lsx">Fechar</button></div>
     <div id="vbar" hidden><div id="crumb"></div><div class="seg"><button data-a="vmode" data-v="mapa">Mapa</button><button data-a="vmode" data-v="lista">Lista</button></div></div>
     <div id="list"></div>
+    <div id="hmv" hidden><div id="hmp" hidden></div></div>
     <button class="fab" data-a="newmap" id="b-new"></button>
   </div>
   <div id="v-ed" class="view" hidden>
@@ -292,7 +309,7 @@ html.eed #dc{display:none!important}
 <input type="file" id="f-imp" accept="application/json,.json" hidden>
 <script>
 'use strict';
-const VER='v21';
+const VER='v22';
 const EQ=new URLSearchParams(location.search).get('embed'),EED=EQ==='edit',EMB=EQ!==null&&!EED;
 const FONT="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
 const FALL={sans:"-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif",serif:"Georgia,'Times New Roman',serif",mono:"Menlo,Consolas,'Courier New',monospace",hand:"'Marker Felt','Comic Sans MS',cursive"};
@@ -333,11 +350,11 @@ function readRastroCfg(){return new Promise(ok=>{let done=false;const fin=v=>{if
 let D={recs:{}},VIEWS={},CFG=null,M=null,SC=null,G=new Map(),UN={st:[],rd:[]};
 const S={view:'list',folder:null,ms:new Set(),lasso:false,lt:'free',sel:null,selRel:null,edit:null,newNode:null,relFrom:null,q:'',qi:0,sheet:null,tmpl:'blank',nav:[]};
 const dirty=new Set();let pT=0;
-const listMaps=()=>Object.values(D.recs).filter(r=>r&&r.v).map(r=>r.v).sort((a,b)=>(b.up||0)-(a.up||0));
+const listMaps=()=>Object.values(D.recs).filter(r=>r&&r.v&&r.v.id!=='_home').map(r=>r.v).sort((a,b)=>(b.up||0)-(a.up||0));
 function schedPersist(){if(EMB)return;clearTimeout(pT);pT=setTimeout(flushPersist,350)}
 async function flushPersist(){if(EMB)return;clearTimeout(pT);pT=0;const ids=[...dirty];dirty.clear();
   for(const id of ids){const r=D.recs[id];if(r){try{await IDB.set('m:'+id,r)}catch(e){}}}}
-function touch(m){m=m||M;if(!m)return;const r=D.recs[m.id];if(!r)return;m.up=Date.now();r.ts=m.up;dirty.add(m.id);schedPersist();if(typeof schedSync==='function')schedSync()}
+function touch(m){m=m||M;if(!m)return;if(m.id==='__hm'){hmSync();return}const r=D.recs[m.id];if(!r)return;m.up=Date.now();r.ts=m.up;dirty.add(m.id);schedPersist();if(typeof schedSync==='function')schedSync()}
 function usedImgs(n,set){if(n.im)set.add(n.im);if(n.pf)set.add(n.pf);(n.c||[]).forEach(c=>usedImgs(c,set));return set}
 function gcImgs(m){if(!m)return;const u=usedImgs(m.root,new Set());(m.fl||[]).forEach(r=>usedImgs(r,u));let ch=false;['imgs','files'].forEach(st=>{if(m[st])for(const k of Object.keys(m[st]))if(!u.has(k)){delete m[st][k];ch=true}});if(ch)touch(m)}
 function newMapObj(name,o){o=o||{};const now=Date.now();
@@ -841,7 +858,7 @@ function bindGestures(){const sv=svgEl();
     if(GS.mode==='down'){const dx=px-GS.sx,dy=py-GS.sy;if(Math.hypot(dx,dy)>7){GS.moved=true;
         if(GS.hd){GS.mode='hd';startHd(GS)}
         else if(!EMB&&GS.n&&S.ms.has(GS.n)&&!GS.tg&&!GS.nb&&!GS.tc&&!GS.lk&&!GS.pf&&!GS.mp&&!S.relFrom&&startGG(GS.sx,GS.sy))GS.mode='gdrag';
-        else if(!EMB&&(S.lasso||GS.shift)&&!S.relFrom){GS.mode='lasso';startLasso(GS,px,py)}
+        else if(!EMB&&!S.hm&&(S.lasso||GS.shift)&&!S.relFrom){GS.mode='lasso';startLasso(GS,px,py)}
         else if(!EMB&&GS.n&&GS.n!==M.root.id&&!GS.bv&&!S.relFrom&&!GS.tg&&!GS.nb&&!GS.tc&&!GS.lk&&!GS.pf&&!GS.mp){if(S.ms.size)S.ms.clear();if(S.sel!==GS.n){S.sel=GS.n;S.selRel=null}GS.mode='drag';startGhost(GS.n,GS.sx,GS.sy);moveGhost(px,py)}else GS.mode='pan'}}
     if(GS.mode==='pan'){VW.x=GS.x0+(px-GS.sx);VW.y=GS.y0+(py-GS.sy);applyVW()}
     else if(GS.mode==='drag')moveGhost(px,py);else if(GS.mode==='gdrag')moveGG(px,py);else if(GS.mode==='lasso')moveLasso(px,py);else if(GS.mode==='hd')moveHd(px,py)});
@@ -855,11 +872,12 @@ function bindGestures(){const sv=svgEl();
     if(g.moved)return;onTap(g,e)};
   sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',e=>{PT.delete(e.pointerId);cancelDragGhost();cancelHd();GS=null});
   sv.addEventListener('wheel',e=>{e.preventDefault();const [px,py]=cvPt(e);if(e.ctrlKey||e.metaKey)zoomAt(Math.exp(-e.deltaY*.01),px,py);else{VW.x-=e.deltaX;VW.y-=e.deltaY;applyVW()}},{passive:false});
-  sv.addEventListener('dblclick',e=>{if(EMB)return;const nn=e.target.closest&&e.target.closest('[data-n]');if(nn){S.sel=nn.dataset.n;draw();startEdit(S.sel,false)}})}
+  sv.addEventListener('dblclick',e=>{if(EMB||S.hm)return;const nn=e.target.closest&&e.target.closest('[data-n]');if(nn){S.sel=nn.dataset.n;draw();startEdit(S.sel,false)}})}
 let lastTap={id:null,t:0};
 function onTap(g,e){
   if(g.bv){openBible(g.bv);return}
   if(EMB){embTap(g);return}
+  if(S.hm){hmTap(g);return}
   if((S.lasso||g.shift)&&!g.hd){if(g.n)toggleMs(g.n);return}
   if(S.ms.size)S.ms.clear();
   if(g.tg){toggleCl(g.tg);return}
@@ -878,7 +896,7 @@ function onTap(g,e){
 /* arrastar para reorganizar */
 let DG=null;
 function startGhost(id,px,py){const g=G.get(id);if(!g)return;DG={id,tgt:null,w:g.w,h:g.h,sx:px,sy:py,gx:g.x,gy:g.y,px,py};const ov=ovEl();ov.innerHTML=`<rect id="ghost" x="0" y="0" width="${g.w}" height="${g.h}" rx="8" fill="#4c8dff" fill-opacity=".25" stroke="#4c8dff" stroke-width="2" transform="translate(${g.x*VW.k+VW.x} ${g.y*VW.k+VW.y}) scale(${VW.k})"/><rect id="gtgt" width="0" height="0" fill="none" stroke="#3bb273" stroke-width="3" rx="10" transform="translate(${VW.x} ${VW.y}) scale(${VW.k})"/>`;draw()}
-function dropTarget(wx,wy){if(!DG)return null;const t=hitNode(wx,wy,DG.id),f=findNode(DG.id);return(t&&f&&(!f.par||f.par.id!==t))?t:null}
+function dropTarget(wx,wy){if(!DG||S.hm)return null;const t=hitNode(wx,wy,DG.id),f=findNode(DG.id);return(t&&f&&(!f.par||f.par.id!==t))?t:null}
 function moveGhost(px,py){if(!DG)return;DG.px=px;DG.py=py;const gh=$('#ghost');if(!gh)return;gh.setAttribute('transform',`translate(${DG.gx*VW.k+VW.x+(px-DG.sx)} ${DG.gy*VW.k+VW.y+(py-DG.sy)}) scale(${VW.k})`);
   const [wx,wy]=toWorld(px,py);DG.tgt=dropTarget(wx,wy);const t=$('#gtgt'),tg=DG.tgt&&G.get(DG.tgt);if(tg){t.setAttribute('x',tg.x-4);t.setAttribute('y',tg.y-4);t.setAttribute('width',tg.w+8);t.setAttribute('height',tg.h+8)}else{t.setAttribute('width',0);t.setAttribute('height',0)}}
 function hitNode(wx,wy,skip){const sk=skip&&findNode(skip);let best=null;G.forEach((g,id)=>{if(sk&&isDesc(sk.n,id))return;if(wx>=g.x-4&&wx<=g.x+g.w+4&&wy>=g.y-4&&wy<=g.y+g.h+4)best=id});return best}
@@ -1295,6 +1313,54 @@ function mapView(box,p,all){const W=Math.max(300,box.clientWidth||innerWidth-40)
   it.forEach(o=>{sv+=o.t==='s'?cv(rx,root.cy,X1,o.cy,o.c,wd?4.5:3.5,1):o.t==='m'?cv(rx,root.cy,X1,o.cy,o.c,2,.7):cv(rx,root.cy,X1,o.cy,'#44464c',1.5,1,'4 4');
     const ex=X1+E[o.k].offsetWidth;o.ch.forEach(c=>{if(c.t!=='x')sv+=cv(ex,o.cy,X2,c.cy,o.c,1.6,.6)})});
   box.style.height=Math.ceil(H)+'px';box.insertAdjacentHTML('afterbegin',`<svg class="mvl" width="${W}" height="${Math.ceil(H)}" aria-hidden="true">${sv}</svg>`)}
+
+/* v22: mapa geral no estilo Buzan. Assuntos e mapas viram um mapa mental do editor (pinça, arrastar, recolher).
+   Posições, cores e recolhidos ficam no registro '_home' (sincroniza como um mapa; fora de listMaps). */
+const HMV={get v(){try{return JSON.parse(localStorage.getItem('trama-hvw')||'null')}catch(e){return null}},set v(x){try{localStorage.setItem('trama-hvw',JSON.stringify(x))}catch(e){}}};
+let HMK={};
+function hmRecEnsure(){let r=D.recs._home;const now=Date.now();
+  if(!r||!r.v||!r.v.hp){r={v:{id:'_home',name:'Trama: mapa geral (não apagar)',cr:now,up:now,lay:'bi',th:'escuro',cn:'curve',root:{id:'hmr',t:'Guarda as posições e cores do mapa geral do Trama. Não apague.',c:[]},rel:[],imgs:{},hp:{}},ts:now};D.recs._home=r}
+  return r}
+function hmMark(r){const now=Date.now();r.v.up=now;r.ts=now;dirty.add('_home');schedPersist();if(typeof schedSync==='function')schedSync()}
+const hmPrefs=()=>{const r=D.recs._home;return r&&r.v&&r.v.hp||{}};
+function hmPut(key,patch){const r=hmRecEnsure(),o=Object.assign({},r.v.hp[key]||{},patch);Object.keys(o).forEach(k=>{if(o[k]==null)delete o[k]});if(Object.keys(o).length)r.v.hp[key]=o;else delete r.v.hp[key];hmMark(r)}
+function hmId(k,used){let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))>>>0;let id='h'+h.toString(36);while(used.has(id))id+='x';used.add(id);return id}
+function hmBuild(){const all=fdAll(),hp=hmPrefs(),used=new Set();HMK={};
+  const mk=(key,t,col,ex)=>{const id=hmId(key,used),p=hp[key]||{},c=p.col||col,n=Object.assign({id,t,c:[],lc:c,sh:'u'},ex||{});HMK[id]=key;if(p.ox!=null){n.ox=p.ox;n.oy=p.oy||0}if(p.cl)n.cl=1;n._c=c;return n};
+  const mapN=(m,c)=>mk('m:'+m.id,m.name||'Sem título',c,{mp:m.id});
+  const sub=(p,inh)=>{const n=mk('s:'+p,fdLeaf(p),inh||fdCol(p));n.c=fdKids(p,all).map(k=>sub(k,n._c)).concat(fdMaps(p,false).map(m=>mapN(m,n._c)));if(!n.c.length)delete n.cl;return n};
+  const kids=fdKids('',all).map(k=>sub(k,null)),solt=fdMaps('',false);
+  if(solt.length){const g=mk('g:soltos','Soltos','#8d9096');g.c=solt.map(m=>mapN(m,g._c));kids.push(g)}
+  return {id:'__hm',name:'Trama',lay:'bi',th:'escuro',cn:'curve',tp:1,wl:[12,5,2.5],cb:1,lw:2,fs:1,root:{id:'hm0',t:'Trama',c:kids},rel:[],imgs:{}}}
+function hmSync(){if(!M||M.id!=='__hm')return;const r=hmRecEnsure(),hp=r.v.hp;let ch=false;
+  const w=n=>{const k=HMK[n.id];if(k){const o=Object.assign({},hp[k]||{}),set=(a,v)=>{if(v==null){if(a in o){delete o[a];ch=true}}else if(o[a]!==v){o[a]=v;ch=true}};
+      set('ox',n.ox);set('oy',n.ox!=null?n.oy||0:null);set('cl',n.cl?1:null);if(Object.keys(o).length)hp[k]=o;else delete hp[k]}(n.c||[]).forEach(w)};
+  w(M.root);if(ch)hmMark(r)}
+function hmShow(p){const box=$('#hmv'),cv=$('#cv'),first=!S.hm;if(cv.parentNode!==box)box.appendChild(cv);S.hm=true;S.edit=null;
+  M=hmBuild();UN={st:[],rd:[]};if(S.sel&&!findNode(S.sel))S.sel=null;draw();hmPanel();
+  if(first){const v=HMV.v;if(v&&v.k){VW.x=v.x;VW.y=v.y;VW.k=v.k;applyVW()}else requestAnimationFrame(()=>{hmFit();requestAnimationFrame(hmFit)})}}
+function hmFit(){fitView();if(VW.k<.75&&G.get('hm0')){const cv=$('#cv'),g=G.get('hm0');VW.k=.75;VW.x=cv.clientWidth/2-(g.x+g.w/2)*VW.k;VW.y=cv.clientHeight/2-(g.y+g.h/2)*VW.k;applyVW()}}
+function hmDetach(){if(!S.hm)return;HMV.v={x:VW.x,y:VW.y,k:VW.k};S.hm=false;const cv=$('#cv'),ed=$('#v-ed');if(cv.parentNode!==ed)ed.insertBefore(cv,$('#bar'));$('#hmp').hidden=true;cancelDragGhost()}
+function hmHide(){if(!S.hm)return;hmDetach();S.sel=null;if(M&&M.id==='__hm'){M=null;SC=null}}
+function hmTap(g){if(g.tg){toggleCl(g.tg);return}
+  const id=g.n||(g.mp&&[...G.keys()].find(i=>HMK[i]==='m:'+g.mp)),k=id&&HMK[id];
+  if(k&&k.startsWith('m:')){openMap(k.slice(2));return}
+  if(id&&(k||id==='hm0')){S.sel=S.sel===id&&id==='hm0'?null:id;draw();hmPanel();return}
+  S.sel=null;draw();hmPanel()}
+const HMC=['#3bb273','#f2a03d','#4c8dff','#b38bff','#ff6b61','#18a5b5','#d95f9c','#e6c229','#8d9096'];
+function hmPanel(){const el=$('#hmp');if(!S.hm||!S.sel||!findNode(S.sel)){el.hidden=true;return}const id=S.sel,k=HMK[id],hp=hmPrefs();
+  const x=`<button data-hm="x" aria-label="Fechar">${uiIcon('close',18)}</button>`;
+  if(id==='hm0'){el.innerHTML=`<div class="ht"><b>Trama</b>${x}</div><div class="nt">Arraste os ramos para mudar de lugar. Pinça ou trackpad para aproximar.</div><div class="ha"><button data-hm="all">Restaurar todas as posições</button><button data-hm="fit">Ajustar à tela</button></div>`;el.hidden=false;return}
+  const f=findNode(id),p=hp[k]||{},cur=p.col||'',nm=f.n.t;
+  el.innerHTML=`<div class="ht"><i style="width:10px;height:10px;border-radius:50%;background:${f.n.lc};flex:none"></i><b>${esc(nm)}</b>${x}</div><div class="hs">${HMC.map(c=>`<button data-hc="${c}" aria-label="Cor ${c}" class="${cur===c?'on':''}" style="background:${c}"></button>`).join('')}<button class="df${cur?'':' on'}" data-hc="">Padrão</button></div><div class="ha">${k.startsWith('s:')?'<button data-hm="list">Ver em lista</button>':''}${p.ox!=null?'<button data-hm="pos">Voltar à posição original</button>':''}</div>`;el.hidden=false}
+function bindHm(){$('#hmp').addEventListener('click',e=>{const t=e.target,c=t.closest&&t.closest('[data-hc]'),b=t.closest&&t.closest('[data-hm]');if(!S.hm)return;const id=S.sel,k=id&&HMK[id];
+  if(c&&k){hmPut(k,{col:c.dataset.hc||null});renderList();return}
+  if(!b)return;const a=b.dataset.hm;
+  if(a==='x'){S.sel=null;draw();hmPanel()}
+  else if(a==='fit')fitView();
+  else if(a==='all'){if(!confirm('Voltar todos os ramos para a posição automática? As cores continuam.'))return;const r=hmRecEnsure();Object.keys(r.v.hp).forEach(q=>{const o=r.v.hp[q];delete o.ox;delete o.oy;if(!Object.keys(o).length)delete r.v.hp[q]});hmMark(r);renderList();toast('Posições restauradas')}
+  else if(a==='pos'&&k){hmPut(k,{ox:null,oy:null});renderList()}
+  else if(a==='list'&&k){const p=k.slice(2);S.sel=null;VM.v='lista';openFolder(p)}})}
 function openMvAdd(){const p=S.folder||'';openSheet(shHead('Adicionar'+(p?' em '+fdLeaf(p):''),'Cancelar')+`<div class="sr" data-ad="s"><span>${p?'Novo subassunto':'Novo assunto'}</span><span>abre o nível</span></div><div class="sr" data-ad="m"><span>Novo mapa aqui</span><span>abre o editor</span></div>`,r=>{bindClose(r);onSheet(r,'[data-ad]',el=>{closeSheet(true);if(el.dataset.ad==='s')newFolder(n=>openFolder(n),p);else openNewMap()})})}
 function crumbHtml(p){if(!p)return '<b>Todos os assuntos</b>';const g=p.split('/');return `<button data-a="fhome">Trama</button>`+g.map((x,i)=>'<i>›</i>'+(i===g.length-1?`<b>${esc(x)}</b>`:`<button data-fd="${esc(g.slice(0,i+1).join('/'))}">${esc(x)}</button>`)).join('')}
 function renderList(){fdxPrune();const ms=listMaps(),el=$('#list'),all=fdAll(),dot=`<span class="syncdot ${SYN.state==='ok'?'ok':SYN.state==='er'?'er':''}"></span>`;
@@ -1305,10 +1371,11 @@ function renderList(){fdxPrune();const ms=listMaps(),el=$('#list'),all=fdAll(),d
   else{const d=new Date();$('#l-ttl').innerHTML=LW()==='mac'||LW()==='pad'?'Todos os assuntos':`<span class="logo">${LOGO}</span>Trama`;$('#l-sub').innerHTML=dot+WD[d.getDay()]+', '+d.getDate()+' '+MO[d.getMonth()]+' · '+nMap(ms.length)}
   document.documentElement.style.setProperty('--fc',inF?fdCol(p):'#2c2d31');
   const vb=$('#vbar'),vm=VM.v;vb.hidden=!!(S.lsr&&S.lq)||(!ms.length&&!all.size);$('#crumb').innerHTML=crumbHtml(p);vb.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===vm));
+  const hmOn=vm==='mapa'&&!(S.lsr&&S.lq)&&(ms.length||all.size);el.hidden=!!hmOn;$('#hmv').hidden=!hmOn;if(!hmOn)hmHide();
   if(S.lsr&&S.lq){el.innerHTML=searchHtml(S.lq,all);return}
   if(!ms.length&&!all.size){el.innerHTML=`<div class="empty">Nenhum mapa ainda.<br>Toque em Novo mapa e escolha um modelo de estudo, brainstorming, consultório ou planejamento.<br><br><button class="fadd" data-a="newfd">+ criar um assunto</button></div>`;return}
   const lw=LW(),side=lw==='mac'||lw==='pad';document.body.classList.toggle('wide',side);document.body.dataset.lw=lw;$('#side').hidden=!side;if(side)$('#side').innerHTML=sideHtml(p,all);
-  if(vm==='mapa'){el.innerHTML='<div class="mv"></div><div class="mvleg"><span><i style="background:#a4a6ac"></i>assunto (abre o nível)</span><span><i style="border:1px solid #a4a6ac"></i>mapa (abre o editor)</span><span>segure para editar</span></div>';mapView(el.firstChild,p,all);return}
+  if(hmOn){hmShow(p);return}
   if(lw==='mac'&&p){const g=p.split('/'),cols=[];for(let i=1;i<g.length;i++){const pre=g.slice(0,i).join('/'),selp=g.slice(0,i+1).join('/');cols.push(`<div class="col"><div class="clb">${esc(g[i-1])}</div><div class="fio">${fdKids(pre,all).map(k=>fioNode(k,all,false,k===selp)).join('')}</div></div>`)}
     cols.push(`<div class="col last"><div class="clb">${esc(fdLeaf(p))}</div>${levelHtml(p,all,false)}</div>`);el.innerHTML=`<div class="cols">${cols.join('')}</div>`;const cc=el.querySelector('.cols');cc.scrollLeft=cc.scrollWidth;return}
   el.innerHTML=levelHtml(p,all,lw!=='phone')}
@@ -1343,8 +1410,8 @@ function openFolderMenu(q){const p=q||S.folder;if(!p)return;const cur=p===S.fold
       else if(a==='un'){const k=fdMaps(p,true).length;if(k&&!confirm('Desfazer "'+nm+'"? '+nMap(k)+' e os subassuntos sobem um nível.'))return;const par=fdPar(p);
         listMaps().forEach(m=>{const f=fdOf(m);if(f===p)setFd(m,par);else if(fdIn(f,p))setFd(m,fdJoin(par,f.slice(p.length+1)))});
         FDX=FDX.filter(x=>x!==p).map(x=>fdIn(x,p)?fdJoin(par,x.slice(p.length+1)):x);fdxSave();if(cur)S.folder=par||null;renderList();toast('Assunto desfeito')}})})}
-function openMap(id){const r=D.recs[id];if(!r||!r.v)return;tabStash();M=r.v;const t=tabEnter(id),keep=t.un&&t.v===M;UN=keep?t.un:{st:[],rd:[]};S.sel=null;S.selRel=null;S.relFrom=null;S.q='';S.edit=null;showView('ed');renderTabs();draw();if(keep&&t.vw){VW.x=t.vw.x;VW.y=t.vw.y;VW.k=t.vw.k;applyVW()}else requestAnimationFrame(()=>{fitView()});if(typeof syncPull==='function')syncSoon()}
-function showView(v){S.view=v;if(v==='ed'&&S.lsr){S.lsr=false;S.lq='';$('#lq').value=''}if(v==='list')S.nav=[];$('#v-list').hidden=v!=='list';$('#v-ed').hidden=v!=='ed';if(v==='list'){tabsClean();renderList()}}
+function openMap(id){const r=D.recs[id];if(!r||!r.v||id==='_home')return;hmHide();tabStash();M=r.v;const t=tabEnter(id),keep=t.un&&t.v===M;UN=keep?t.un:{st:[],rd:[]};S.sel=null;S.selRel=null;S.relFrom=null;S.q='';S.edit=null;showView('ed');renderTabs();draw();if(keep&&t.vw){VW.x=t.vw.x;VW.y=t.vw.y;VW.k=t.vw.k;applyVW()}else requestAnimationFrame(()=>{fitView()});if(typeof syncPull==='function')syncSoon()}
+function showView(v){if(v==='ed'&&S.hm)hmDetach();S.view=v;if(v==='ed'&&S.lsr){S.lsr=false;S.lq='';$('#lq').value=''}if(v==='list')S.nav=[];$('#v-list').hidden=v!=='list';$('#v-ed').hidden=v!=='ed';if(v==='list'){tabsClean();renderList()}}
 function goHome(toList){if(S.edit)endEdit(true);closeSheet(true);flushPersist();tabStash();if(M)leaveGc(M);
   if(!toList)while(S.nav.length){const p=S.nav.pop();if(D.recs[p]&&D.recs[p].v){M=null;SC=null;openMap(p);return}}
   M=null;SC=null;showView('list');if(typeof schedSync==='function')schedSync()}
@@ -1735,7 +1802,7 @@ function bindUI(){
 async function boot(){setIcons();
   if(EMB){embBoot();return}
   try{const rows=await IDB.all('m:');rows.forEach(([k,v])=>{if(v&&typeof v==='object')D.recs[k.slice(2)]=v});CFG=(await IDB.get('cfg'))||null;CLIP=(await IDB.get('clip'))||null;FDX=((await IDB.get('fdx'))||[]).filter(x=>typeof x==='string');const tb=await IDB.get('tabs');if(tb&&tb.ids){TABS=tb.ids.filter(i=>D.recs[i]&&D.recs[i].v).map(i=>({id:i}));TABACT=tb.act}}catch(e){}
-  bindEditor();bindGestures();bindKeys();bindUI();bindImagePicker();bindPdfPicker();bindImport();showView('list');
+  bindEditor();bindGestures();bindKeys();bindUI();bindHm();bindImagePicker();bindPdfPicker();bindImport();showView('list');
   if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
   if(EED){eedBoot();return}
   if(CFG)syncSoon()}
