@@ -309,7 +309,7 @@ html.eed #dc{display:none!important}
 <input type="file" id="f-imp" accept="application/json,.json" hidden>
 <script>
 'use strict';
-const VER='v24';
+const VER='v25';
 const EQ=new URLSearchParams(location.search).get('embed'),EED=EQ==='edit',EMB=EQ!==null&&!EED;
 const FONT="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
 const FALL={sans:"-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif",serif:"Georgia,'Times New Roman',serif",mono:"Menlo,Consolas,'Courier New',monospace",hand:"'Marker Felt','Comic Sans MS',cursive"};
@@ -449,7 +449,8 @@ function shapeD(bs,x1,y1,x2,y2){const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,u
   return 'M'+P.join('L')}
 function branchHD(kn,x1,y1,x2,y2){if(kn==='bolt'||kn==='wave'||kn==='cloud')return shapeD(kn,x1,y1,x2,y2);if(kn==='line')return `M${x1} ${y1}L${x2} ${y2}`;if(kn==='elbow'||kn==='brace')return elbowH(x1,y1,x2,y2);const xm=(x1+x2)/2;return `M${x1} ${y1}C${xm} ${y1} ${xm} ${y2} ${x2} ${y2}`}
 /* espessura do ramo que chega ao tópico n (nível d): própria (n.lw) > padrão do nível (m.wl) > largura do mapa; b1 = acréscimo antigo do 1º nível */
-function lwOf(n,d,m,b1){if(n&&n.lw>0)return n.lw;const base=m.lw||2;if(Array.isArray(m.wl)&&d>=1){const v=m.wl[Math.min(d,3)-1];if(v>0)return v}return d===1?base+b1:base}
+const vdep=(n,d)=>(n&&n.lv>d&&d>0)?n.lv:d;
+function lwOf(n,d,m,b1){d=vdep(n,d);if(n&&n.lw>0)return n.lw;const base=m.lw||2;if(Array.isArray(m.wl)&&d>=1){const v=m.wl[Math.min(d,3)-1];if(v>0)return v}return d===1?base+b1:base}
 const lgRows=m=>(m.lgOn===0||!Array.isArray(m.lg))?[]:m.lg.filter(r=>Array.isArray(r)&&r[0]>0&&String(r[1]||'').trim()).slice(0,8);
 /* legenda das espessuras: amostra do ramo + significado, abaixo do mapa */
 function legendScene(I,m,th,x,y){const rows=lgRows(m);if(!rows.length)return null;const sz=12;let cy=y,mw=0;
@@ -474,7 +475,7 @@ function wrap(text,sz,b,maxW,ff){return wrapL(text,sz,b,maxW,ff).map(l=>l.t)}
 const segBold=(bold,s)=>bold!==s.f.includes('b');
 function segW(sg,sz,bold,ff){let w=0;sg.forEach(s=>{w+=tw(s.t,sz,segBold(bold,s),ff,s.f.includes('i'))});return w}
 /* ---------- tamanho de cada tópico ---------- */
-function nodeSize(n,d,m){
+function nodeSize(n,d,m){d=vdep(n,d);
   const bare=d===0&&!!n.im&&!n.t,fs=FSC[m.fs==null?1:m.fs],sz=Math.round((d===0?19:d===1?15:13)*fs*10)/10,bold=d<2,maxW=(d===0?240:200)*(fs>1?1.1:1);
   const ff=ffStack(n.ff||m.ff),L0=bare?[]:wrapL(n.t||'',sz,bold,maxW,ff),lines=L0.map(l=>l.t),rs0=(!bare&&n.t)?rsOk(n.rs):null;let segs=rs0?L0.map(l=>lineSegs(rs0,l.t,l.s)):null;if(segs&&!segs.some(sg=>sg.some(x=>x.f||x.h||x.c)))segs=null;let tww=0;lines.forEach((l,i)=>{tww=Math.max(tww,segs?segW(segs[i],sz,bold,ff):tw(l,sz,bold,ff))});if(!n.t&&!bare)tww=sz*3;
   const lh=Math.round(sz*1.3*10)/10,ssz=Math.round(sz*.78*10)/10;let subTxt='',subW=0,subH=0;
@@ -558,16 +559,16 @@ function layout(m){const L0=m.lay||'bi',Gm=layoutOne(m);Gm.forEach(g=>{g.lay=L0}
   (m.fl||[]).forEach(r=>{const g2=layoutOne(Object.assign({},m,{root:r,lay:Lx})),rg=g2.get(r.id),dx=(r.px||0)-rg.x,dy=(r.py||0)-rg.y;g2.forEach((g,id)=>{g.x+=dx;g.y+=dy;g.lay=Lx;Gm.set(id,g)})});
   return Gm}
 /* ---------- estilo de cada tópico ---------- */
-function nstyle(n,g,m,th){
+function nstyle(n,g,m,th){const gd=vdep(n,g.d);
   const cb=m.cb!==0,bc=g.bi>=0?th.pal[g.bi%th.pal.length]:null,line=n.lc||((cb&&bc)?bc:th.line);
-  let shape=n.sh||th.sh[Math.min(g.d,2)],fill=null,text=th.tx;
-  if(!n.sh&&((g.lay==='grid'&&g.d>=1)||(g.lay==='quad'&&g.d>=2)))shape='x';
-  if(g.d===0){fill=th.root[0];text=th.root[1]}
-  else if(g.d===1){fill=n.lc||((cb&&bc)?bc:mix(th.root[0],th.bg,.8));text=onCol(fill)}
+  let shape=n.sh||th.sh[Math.min(gd,2)],fill=null,text=th.tx;
+  if(!n.sh&&((g.lay==='grid'&&gd>=1)||(g.lay==='quad'&&gd>=2)))shape='x';
+  if(gd===0){fill=th.root[0];text=th.root[1]}
+  else if(gd===1){fill=n.lc||((cb&&bc)?bc:mix(th.root[0],th.bg,.8));text=onCol(fill)}
   else if(shape==='r'||shape==='p'||shape==='x'){fill=mix(line,th.bg,.8);text=th.tx}
   if(n.col){fill=n.col;text=onCol(n.col);if(shape==='u'||shape==='n')shape='r'}
-  if(shape==='u'||shape==='n'){if(!n.col&&g.d>1)fill=null}
-  if((shape==='u'||shape==='n')&&fill&&g.d<=1&&!n.col){/* raiz/ramo com sublinhado: sem preenchimento */fill=null;text=th.tx}
+  if(shape==='u'||shape==='n'){if(!n.col&&gd>1)fill=null}
+  if((shape==='u'||shape==='n')&&fill&&gd<=1&&!n.col){/* raiz/ramo com sublinhado: sem preenchimento */fill=null;text=th.tx}
   if(g.bare){fill=null;shape='x';text=th.tx}
   return {shape,fill,text,line};
 }
@@ -696,7 +697,7 @@ function uiIcon(nm,sz,sw){sz=sz||22;const d={
  share:'M12 15V4M8 8l4-4 4 4M5 13v6h14v-6',more:'M5 12h.01M12 12h.01M19 12h.01',gear:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM19 12l2-1-1.5-3-2.2.6-1.6-1.6.6-2.2-3-1.5-1 2h-2.2l-1-2-3 1.5.6 2.2L6 8.6 3.8 8 2.5 11l2 1v2l-2 1 1.5 3 2.2-.6 1.6 1.6-.6 2.2 3 1.5 1-2h2.2l1 2 3-1.5-.6-2.2 1.6-1.6 2.2.6 1.5-3-2-1z',
  plus:'M12 5v14M5 12h14',minus:'M5 12h14',fit:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',
  next:'M6 9l6 6 6-6',close:'M6 6l12 12M18 6L6 18',lasso:'M12 4c4.4 0 8 1.6 8 4s-3.6 4-8 4-8-1.6-8-4 3.6-4 8-4zM8.2 11.6c-1.2 1.3-.6 3 1.3 3.5 1.7.4 2.3 1.7 1.2 3',
- child:'M5 6v8a3 3 0 0 0 3 3h4M5 11h7M16 9v8M12 13h8',sib:'M4 12h9M13 6v12M13 6h7M13 18h7',par:'M4 6h6M4 18h6M10 6v12M10 12h10',
+ child:'M5 6v8a3 3 0 0 0 3 3h4M5 11h7M16 9v8M12 13h8',thin:'M4 5v7a5 5 0 0 0 5 5h11M12 13h8',sib:'M4 12h9M13 6v12M13 6h7M13 18h7',par:'M4 6h6M4 18h6M10 6v12M10 12h10',
  edit:'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',trash:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',copy:'M8 8h11v12H8zM5 16V4h11',
  palette:'M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2-.6-1.3.2-2.5 1.6-2.5H17a4 4 0 0 0 4-4c0-5-4-9.5-9-9.5z',
  note:ICONS.nt,tag:'M4 4h8l8 8-8 8-8-8zM8 8h.01',img:'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M9 9h.01',task:'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM8.5 12.5l2.5 2.5 4.5-5',
@@ -767,7 +768,7 @@ function cvPt(e){const r=$('#cv').getBoundingClientRect();return[e.clientX-r.lef
 function mutate(fn,after){if(!M)return;pushUndo();fn();touch(M);draw();if(after)after()}
 const nid=()=>uid();
 function addChild(pid,edit){const f=findNode(pid);if(!f)return;pushUndo();const n={id:nid(),t:'',c:[]};f.n.cl=0;(f.n.c=f.n.c||[]).push(n);S.sel=n.id;touch(M);draw();centerOn(n.id);if(edit!==false)startEdit(n.id,true);return n}
-function addSibling(id){const f=findNode(id);if(!f)return;if(!f.par)return addChild(id);pushUndo();const n={id:nid(),t:'',c:[]},i=f.par.c.findIndex(c=>c.id===id);f.par.c.splice(i+1,0,n);S.sel=n.id;touch(M);draw();centerOn(n.id);startEdit(n.id,true);return n}
+function addSibling(id){const f=findNode(id);if(!f)return;if(!f.par)return addChild(id);pushUndo();const n={id:nid(),t:'',c:[]},i=f.par.c.findIndex(c=>c.id===id);if(f.n.lv)n.lv=f.n.lv;f.par.c.splice(i+1,0,n);S.sel=n.id;touch(M);draw();centerOn(n.id);startEdit(n.id,true);return n}
 function delNode(id){const f=findNode(id);if(!f||(!f.par&&f.n===M.root))return;pushUndo();let nx=null,i=0;
   if(f.par){i=f.par.c.findIndex(c=>c.id===id);f.par.c.splice(i,1)}else M.fl=(M.fl||[]).filter(r=>r.id!==id);
   const gone=new Set();const col=n=>{gone.add(n.id);(n.c||[]).forEach(col)};col(f.n);M.rel=(M.rel||[]).filter(r=>!gone.has(r.a)&&!gone.has(r.b));
@@ -949,13 +950,13 @@ function showHint(t){$('#hint-t').textContent=t;$('#hint').hidden=false}
 function hideHint(){$('#hint').hidden=true}
 /* ---------- barra inferior ---------- */
 const BAR_SEL=[
- ['child','Filho','addchild'],['sib','Irmão','addsib'],['edit','Editar','edit'],['fmt','Formatar','fmt'],['palette','Cor/forma','nstyle'],['branch','Ramo','branch'],['tag','Marcador','mark'],['note','Nota','note'],['img','Imagem','img'],['task','Tarefa','task'],['link','Link','link'],['fit','Posição','rpos'],['rel','Relação','rel'],['lasso','Selecionar','mlasso'],['collapse','Recolher','collapse'],['up','Subir','up'],['down','Descer','dn'],['par','Pai','wrap'],['dup','Duplicar','dup'],['cpy','Copiar','copy'],['paste','Colar','paste'],['trash','Excluir','del']];
+ ['child','Filho','addchild'],['thin','Ramo fino','addthin'],['sib','Irmão','addsib'],['edit','Editar','edit'],['fmt','Formatar','fmt'],['palette','Cor/forma','nstyle'],['branch','Ramo','branch'],['tag','Marcador','mark'],['note','Nota','note'],['img','Imagem','img'],['task','Tarefa','task'],['link','Link','link'],['fit','Posição','rpos'],['rel','Relação','rel'],['lasso','Selecionar','mlasso'],['collapse','Recolher','collapse'],['up','Subir','up'],['down','Descer','dn'],['par','Pai','wrap'],['dup','Duplicar','dup'],['cpy','Copiar','copy'],['paste','Colar','paste'],['trash','Excluir','del']];
 const BAR_NONE=[['fit','Ajustar','fit'],['plus','Outro pai','addroot'],['img','Imagem solta','freeimg'],['link','Site solto','freelink'],['pdf','PDF solto','freepdf'],['mp','Mapa solto','freemap'],['paste','Colar solto','paste'],['lasso','Selecionar','mlasso'],['tmpl','Estrutura','mstyle'],['text','Texto','outline'],['expand','Expandir tudo','expall'],['collapse','Recolher tudo','colall']];
 function updateBars(){const bar=$('#bar'),hasSel=!!(S.sel&&findNode(S.sel)),rootSel=hasSel&&S.sel===M.root.id,anyRoot=hasSel&&!findNode(S.sel).par;let h='';
   if(S.ms.size||S.lasso){const n=S.ms.size,L=[];if(S.lasso)L.push(['lasso',S.lt==='free'?'Mão livre':'Retângulo','mtype']);if(n)L.push(['cpy','Copiar ('+n+')','mcopy'],['trash','Excluir','mdel'],['close','Limpar','mclr']);if(S.lasso)L.push(['close','Sair','mexit']);
     h=L.map(b=>`<button class="bb${b[2]==='mdel'?' dg':''}" data-b="${b[2]}">${uiIcon(b[0],22)}<span>${b[1]}</span></button>`).join('')}
   else if(S.selRel){h=[['edit','Rótulo','relt'],['trash','Excluir','reld'],['close','Fechar','relx']].map(b=>`<button class="bb${b[2]==='reld'?' dg':''}" data-b="${b[2]}">${uiIcon(b[0],22)}<span>${b[1]}</span></button>`).join('')}
-  else{const sn=hasSel&&findNode(S.sel),list=hasSel?BAR_SEL.filter(b=>b[2]!=='rpos'||(sn&&(sn.n.ox||sn.n.oy))):BAR_NONE;h=list.map(b=>{let off='';if(anyRoot&&b[2]==='addsib')b=['sib','Outro pai','addroot'];if(anyRoot&&['up','dn','wrap','branch'].includes(b[2]))off=' off';if(rootSel&&['dup','del'].includes(b[2]))off=' off';if(b[2]==='paste'&&!CLIP)off=' off';if(hasSel&&b[2]==='collapse'){const f=findNode(S.sel);if(!(f.n.c&&f.n.c.length))off=' off'}
+  else{const sn=hasSel&&findNode(S.sel),list=hasSel?BAR_SEL.filter(b=>(b[2]!=='rpos'||(sn&&(sn.n.ox||sn.n.oy)))&&(b[2]!=='addthin'||anyRoot)):BAR_NONE;h=list.map(b=>{let off='';if(anyRoot&&b[2]==='addsib')b=['sib','Outro pai','addroot'];if(anyRoot&&['up','dn','wrap','branch'].includes(b[2]))off=' off';if(rootSel&&['dup','del'].includes(b[2]))off=' off';if(b[2]==='paste'&&!CLIP)off=' off';if(hasSel&&b[2]==='collapse'){const f=findNode(S.sel);if(!(f.n.c&&f.n.c.length))off=' off'}
       const on=(b[2]==='rel'&&S.relFrom)?' on':'';return `<button class="bb${off}${on}${b[2]==='del'?' dg':''}" data-b="${b[2]}">${uiIcon(b[0],22)}<span>${b[1]}</span></button>`}).join('')}
   if(bar.dataset.k!==h){bar.innerHTML=h;bar.dataset.k=h}
   $('#t-undo').disabled=!UN.st.length;$('#t-redo').disabled=!UN.rd.length;$('#t-name').textContent=M?M.name:'';if(M){const a=$('#tabs .tab.on span');if(a&&a.textContent!==M.name)a.textContent=M.name}}
@@ -964,7 +965,7 @@ function barAction(a){const id=S.sel;
    case'fit':fitView();break;case'mstyle':openMapStyle();break;case'outline':openOutline();break;
    case'expall':mutate(()=>{const w=n=>{n.cl=0;(n.c||[]).forEach(w)};[M.root].concat(M.fl||[]).forEach(w)});break;
    case'colall':mutate(()=>{const w=(n,d)=>{if(d>=1&&(n.c||[]).length)n.cl=1;(n.c||[]).forEach(c=>w(c,d+1))};[M.root].concat(M.fl||[]).forEach(r=>w(r,0))});break;
-   case'addchild':addChild(id);break;case'addsib':addSibling(id);break;case'addroot':addRoot();break;case'freeimg':pickImage('__new__');break;case'freelink':newFreeLink();break;case'freemap':pickMap(mid=>{const t=D.recs[mid]&&D.recs[mid].v;addRoot({t:t?t.name:'Mapa',mp:mid})});break;case'freepdf':{const f=$('#f-pdf');f.value='';f.click();break}case'edit':startEdit(id,false);break;
+   case'addchild':addChild(id);break;case'addthin':{const f=findNode(id);if(!f)break;pushUndo();const n={id:nid(),t:'',c:[],lv:2};f.n.cl=0;(f.n.c=f.n.c||[]).push(n);S.sel=n.id;touch(M);draw();centerOn(n.id);startEdit(n.id,true);break}case'addsib':addSibling(id);break;case'addroot':addRoot();break;case'freeimg':pickImage('__new__');break;case'freelink':newFreeLink();break;case'freemap':pickMap(mid=>{const t=D.recs[mid]&&D.recs[mid].v;addRoot({t:t?t.name:'Mapa',mp:mid})});break;case'freepdf':{const f=$('#f-pdf');f.value='';f.click();break}case'edit':startEdit(id,false);break;
    case'nstyle':openNodeStyle(id);break;case'branch':openBranchSheet(id);break;case'fmt':openFmtSheet(id);break;case'mark':openMarkers(id);break;case'note':openNote(id);break;case'img':{const f=findNode(id);if(f&&f.n.im&&M.imgs&&M.imgs[f.n.im])openImageSheet(id);else pickImage(id);break}case'task':openTask(id);break;case'link':openLinkSheet(id);break;case'rpos':mutate(()=>{const f=findNode(id);if(f){delete f.n.ox;delete f.n.oy}},relayout);break;
    case'rel':if(S.relFrom){S.relFrom=null;hideHint()}else{S.relFrom=id;showHint('Toque no tópico de destino da relação')}draw();break;
    case'collapse':toggleCl(id);break;case'up':reorder(id,-1);break;case'dn':reorder(id,1);break;case'wrap':wrapParent(id);break;case'dup':dupNode(id);break;case'copy':copyNode(id);break;case'paste':pasteClip(id);break;
@@ -1467,12 +1468,12 @@ function openMapStyle(){const m=M;
 /* ---------- estilo do tópico ---------- */
 const NCOLS=['#e8574a','#f2a03d','#e6c229','#3bb273','#18a5b5','#2f7fd8','#8a5cd0','#d95f9c','#7a8793','#1f2430'];
 const SHAPES=[['','Padrão'],['u','Sublinhado'],['r','Retângulo'],['p','Pílula'],['x','Reto']];
-function openNodeStyle(id){const f=findNode(id);if(!f)return;const n=f.n;
+function openNodeStyle(id){const f=findNode(id);if(!f)return;const n=f.n,d1=!!(f.par&&!findNode(f.par.id).par);
   const render=()=>`${shHead('Cor e forma')}<div class="sub">Cor do tópico</div><div class="cols"><button class="col auto${!n.col?' on':''}" data-c=""></button>${NCOLS.map(c=>`<button class="col${n.col===c?' on':''}" data-c="${c}" style="background:${c}"></button>`).join('')}</div>
-  <div class="sub">Forma</div><div class="chips">${SHAPES.map(s=>`<button class="opt${(n.sh||'')===s[0]?' on':''}" data-s="${s[0]}">${s[1]}</button>`).join('')}</div><div class="sub">Cor da linha deste ramo</div><div class="cols"><button class="col auto${!n.lc?' on':''}" data-lc=""></button>${NCOLS.map(c=>`<button class="col${n.lc===c?' on':''}" data-lc="${c}" style="background:${c}"></button>`).join('')}</div>
+  ${d1?`<div class="sub">Estilo deste ramo</div><div class="chips"><button class="opt${!n.lv?' on':''}" data-lv="">Balão</button><button class="opt${n.lv?' on':''}" data-lv="2">Linha fina</button></div>`:''}<div class="sub">Forma</div><div class="chips">${SHAPES.map(s=>`<button class="opt${(n.sh||'')===s[0]?' on':''}" data-s="${s[0]}">${s[1]}</button>`).join('')}</div><div class="sub">Cor da linha deste ramo</div><div class="cols"><button class="col auto${!n.lc?' on':''}" data-lc=""></button>${NCOLS.map(c=>`<button class="col${n.lc===c?' on':''}" data-lc="${c}" style="background:${c}"></button>`).join('')}</div>
   <div class="sub">Fonte do tópico</div><div class="chips">${fontChips(n.ff,'data-nf','Do mapa')}</div>${n.im?`<button class="btn s" data-x="rmimg">Remover imagem</button>`:''}`;
   openSheet(render(),function bind(r){bindClose(r);const re=()=>{r.innerHTML='<div class="grab"></div>'+render();bind(r)};
-    onSheet(r,'[data-c]',e=>{mutate(()=>{if(e.dataset.c)n.col=e.dataset.c;else delete n.col});re()});onSheet(r,'[data-s]',e=>{mutate(()=>{if(e.dataset.s)n.sh=e.dataset.s;else delete n.sh});re()});
+    onSheet(r,'[data-c]',e=>{mutate(()=>{if(e.dataset.c)n.col=e.dataset.c;else delete n.col});re()});onSheet(r,'[data-s]',e=>{mutate(()=>{if(e.dataset.s)n.sh=e.dataset.s;else delete n.sh});re()});onSheet(r,'[data-lv]',e=>{mutate(()=>{if(e.dataset.lv)n.lv=+e.dataset.lv;else delete n.lv});re()});
     onSheet(r,'[data-lc]',e=>{mutate(()=>{if(e.dataset.lc)n.lc=e.dataset.lc;else delete n.lc});re()});onSheet(r,'[data-nf]',e=>{mutate(()=>{if(e.dataset.nf)n.ff=e.dataset.nf;else delete n.ff});re()});
     onSheet(r,'[data-x=rmimg]',()=>{mutate(()=>{delete n.im;delete n.iz});gcImgs(M);re()})})}
 /* ---------- espessura e cor do ramo (v13) ---------- */
@@ -1586,7 +1587,7 @@ function openOutline(){const cur=toOutline(M.root);
   openSheet(shHead('Texto do mapa','Cancelar')+`<div class="note">Um tópico por linha. Recuo de 2 espaços cria subtópico. Use [ ] para tarefa. Notas, imagens e marcadores não entram aqui. Só o pai principal aparece: outros pais e itens soltos ficam como estão.</div><textarea class="ta" id="ol" style="min-height:260px;font-size:14px" spellcheck="false">${esc(cur)}</textarea><button class="btn" id="ok">Aplicar texto</button>`,r=>{bindClose(r);
     r.querySelector('#ok').onclick=()=>{const root=parseOutline(r.querySelector('#ol').value);if(!root)return toast('Texto vazio');
       /* preserva dados dos tópicos que mantêm o mesmo texto e posição */
-      const keep=(oldN,newN)=>{if(!oldN)return;if((oldN.t||'')===(newN.t||'')){['n','ic','col','sh','im','cl','ff','lc','lw','bs','iz','lk','mp','bv','ox','oy','rs'].forEach(k=>{if(oldN[k]!==undefined)newN[k]=oldN[k]});if(oldN.tk&&newN.tk)newN.tk={...oldN.tk,p:newN.tk.p};else if(oldN.tk&&!newN.tk&&false)newN.tk=oldN.tk;newN.id=oldN.id}
+      const keep=(oldN,newN)=>{if(!oldN)return;if((oldN.t||'')===(newN.t||'')){['n','ic','col','sh','im','cl','ff','lc','lw','bs','iz','lk','mp','bv','ox','oy','rs','lv'].forEach(k=>{if(oldN[k]!==undefined)newN[k]=oldN[k]});if(oldN.tk&&newN.tk)newN.tk={...oldN.tk,p:newN.tk.p};else if(oldN.tk&&!newN.tk&&false)newN.tk=oldN.tk;newN.id=oldN.id}
         (newN.c||[]).forEach((c,i)=>keep((oldN.c||[])[i],c))};keep(M.root,root);
       closeSheet(true);pushUndo();M.root=root;const ids=new Set();const cl=n=>{ids.add(n.id);(n.c||[]).forEach(cl)};cl(root);(M.fl||[]).forEach(cl);M.rel=(M.rel||[]).filter(x=>ids.has(x.a)&&ids.has(x.b));S.sel=null;touch(M);draw();fitView()}})}
 /* ---------- busca ---------- */
